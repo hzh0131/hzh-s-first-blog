@@ -454,6 +454,32 @@ if (window?.swup?.hooks) {
 	document.addEventListener('swup:enable', setup)
 }
 
+/* 首页 hero 动效：仅当 DOM 中存在 #home-hero 时才加载运行时，
+ * 首页之外不下载，也不参与首屏 LCP 竞争。 */
+let heroRuntime: Promise<typeof import("../components/home/hero-runtime")> | null = null;
+
+function syncHomeHero() {
+	if (!document.getElementById("home-hero") && !heroRuntime) {
+		return
+	}
+	heroRuntime ??= import("../components/home/hero-runtime")
+	void heroRuntime.then((mod) => mod.initHero())
+}
+
+if (document.readyState === "loading") {
+	document.addEventListener("DOMContentLoaded", syncHomeHero, { once: true })
+} else {
+	syncHomeHero()
+}
+
+if (window?.swup?.hooks) {
+	window.swup.hooks.on("page:view", syncHomeHero)
+} else {
+	document.addEventListener("swup:enable", () => {
+		window.swup.hooks.on("page:view", syncHomeHero)
+	})
+}
+
 let backToTopBtn = document.getElementById('back-to-top-btn');
 let toc = document.getElementById('toc-wrapper');
 let navbar = document.getElementById('navbar-wrapper')

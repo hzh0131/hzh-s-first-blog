@@ -1,0 +1,31 @@
+---
+import { url } from "@utils/url-utils";
+---
+
+<section id="home-hero" class="home-hero w-full mb-4" aria-labelledby="hero-title">
+    <!-- 背景层：Canvas 星场 + 透视网格 + 扫描线，纯装饰，不接收指针事件 -->
+    <div class="home-hero-fx" aria-hidden="true">
+        <canvas id="hero-canvas" class="home-hero-canvas"></canvas>
+        <div class="home-hero-glow"></div>
+        <div class="home-hero-scan"></div>
+    </div>
+
+    <div class="relative z-10 px-6 md:px-9 pt-10 md:pt-12 pb-9 md:pb-11">
+        <p class="hero-eyebrow">KNOWLEDGE_BASE // HZH.SYS</p>
+
+        <h1 id="hero-title" class="hero-title mt-3 font-bold text-[1.7rem]/[2.35rem] md:text-[2.4rem]/[3rem] text-90">
+            把底层知识，写成<em>可复现</em>的工程笔记
+        </h1>
+
+        <p class="hero-sub mt-3.5 max-w-[42rem] text-[0.95rem] md:text-base text-75">
+            xv6 内核实验、CSAPP 与算法题解 —— 每篇都留了能跑通的代码，和能验证的结论。
+        </p>
+
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+            <a class="hero-cta" href={url("/archive/")}>浏览全部笔记</a>
+            <a class="hero-cta-ghost" href={url("/about/")}>技术档案</a>
+        </div>
+
+        <p class="hero-meta mt-6 text-30">XV6 · CSAPP · ALGORITHM · 持续更新</p>
+    </div>
+</section>

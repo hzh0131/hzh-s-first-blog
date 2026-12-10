@@ -150,3 +150,239 @@
     }
   }
 }
+/* ---------- 首页 hero：星场 / 透视网格 / 扫描线 ---------- */
+/* 并入 main.css 的原因：新增 CSS 文件会被 ImageWrapper 的 import.meta.glob 收进构建图，
+ * 打乱 Tailwind 层序（markdown.css 的 @apply link 依赖本文件先处理），导致构建失败。 */
+
+.home-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: var(--radius-large);
+    background:
+        radial-gradient(120% 85% at 50% 112%, oklch(0.72 0.12 var(--hue) / 0.32), transparent 62%),
+        linear-gradient(180deg, oklch(0.985 0.008 var(--hue)), oklch(0.94 0.02 var(--hue)));
+}
+
+html.dark .home-hero {
+    background:
+        radial-gradient(120% 85% at 50% 112%, oklch(0.58 0.16 var(--hue) / 0.32), transparent 64%),
+        linear-gradient(180deg, oklch(0.235 0.02 var(--hue)), oklch(0.155 0.015 var(--hue)));
+}
+
+.home-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, oklch(0.8 0.16 var(--hue) / 0.75), transparent);
+    opacity: 0.8;
+    z-index: 2;
+}
+
+.home-hero-fx {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.home-hero-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    opacity: 0;
+    transition: opacity 900ms ease-out 120ms;
+}
+
+.home-hero-canvas.is-ready {
+    opacity: 0.85;
+}
+
+.home-hero-glow {
+    position: absolute;
+    inset: auto 0 -35% 0;
+    height: 70%;
+    background: radial-gradient(50% 60% at 50% 100%, oklch(0.7 0.18 var(--hue) / 0.35), transparent 70%);
+    filter: blur(8px);
+    animation: hero-breathe 9s ease-in-out infinite;
+}
+
+.home-hero-scan {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+        to bottom,
+        oklch(1 0 0 / 0.04) 0 1px,
+        transparent 1px 3px
+    );
+    opacity: 0.55;
+}
+
+.home-hero-scan::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 26%;
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        oklch(0.78 0.16 var(--hue) / 0.16),
+        transparent
+    );
+    animation: hero-scan 7.5s linear infinite;
+}
+
+.hero-eyebrow {
+    font-family: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+        "Liberation Mono", "Courier New", monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.24em;
+    color: var(--primary);
+    text-shadow: 0 0 14px oklch(0.78 0.16 var(--hue) / 0.55);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: clip;
+}
+
+.hero-title {
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+}
+
+.hero-title em {
+    font-style: normal;
+    color: var(--primary);
+    animation: hero-glow 6s ease-in-out infinite;
+}
+
+.hero-sub {
+    /* 固定最小高度，打字机过程不产生 CLS */
+    min-height: 3.6rem;
+    line-height: 1.8;
+}
+
+.hero-caret {
+    display: inline-block;
+    width: 0.5em;
+    height: 1.05em;
+    margin-left: 0.12em;
+    vertical-align: -0.16em;
+    background: var(--primary);
+    animation: hero-caret 1s steps(2, start) infinite;
+}
+
+.hero-cta,
+.hero-cta-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 2.75rem;
+    padding: 0 1.25rem;
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    transition: transform 200ms ease, box-shadow 200ms ease, background-color 200ms ease,
+        border-color 200ms ease;
+}
+
+.hero-cta {
+    background: var(--primary);
+    color: oklch(0.16 0.02 var(--hue));
+    box-shadow: 0 0 0 0 oklch(0.75 0.16 var(--hue) / 0);
+}
+
+.hero-cta:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 22px 0 oklch(0.75 0.16 var(--hue) / 0.45);
+}
+
+.hero-cta-ghost {
+    border: 1px solid oklch(0.6 0.1 var(--hue) / 0.4);
+    color: var(--primary);
+    background: oklch(1 0 0 / 0.04);
+}
+
+.hero-cta-ghost:hover {
+    transform: translateY(-1px);
+    border-color: oklch(0.7 0.14 var(--hue) / 0.75);
+    box-shadow: 0 0 18px 0 oklch(0.75 0.16 var(--hue) / 0.28);
+}
+
+.hero-meta {
+    font-family: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+        "Liberation Mono", "Courier New", monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    opacity: 0.55;
+}
+
+@keyframes hero-scan {
+    from {
+        transform: translateY(-120%);
+    }
+    to {
+        transform: translateY(420%);
+    }
+}
+
+@keyframes hero-breathe {
+    0%,
+    100% {
+        opacity: 0.55;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.9;
+        transform: scale(1.04);
+    }
+}
+
+@keyframes hero-glow {
+    0%,
+    100% {
+        text-shadow: 0 0 10px oklch(0.75 0.16 var(--hue) / 0.3);
+    }
+    50% {
+        text-shadow: 0 0 22px oklch(0.78 0.18 var(--hue) / 0.65);
+    }
+}
+
+@keyframes hero-caret {
+    0%,
+    49% {
+        opacity: 1;
+    }
+    50%,
+    100% {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-hero-scan,
+    .home-hero-glow,
+    .hero-caret {
+        display: none;
+    }
+
+    .home-hero-canvas {
+        opacity: 0.7;
+        transition: none;
+    }
+
+    .hero-title em,
+    .hero-cta,
+    .hero-cta-ghost {
+        animation: none;
+        transition: none;
+    }
+
+    .hero-cta:hover,
+    .hero-cta-ghost:hover {
+        transform: none;
+    }
+}
