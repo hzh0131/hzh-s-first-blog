@@ -5,6 +5,7 @@ description: 'xv6 trace lab 题解'
 image: ''
 tags: [题解]
 category: '学习'
+series: "xv6"
 draft: false
 lang: ''
 ---

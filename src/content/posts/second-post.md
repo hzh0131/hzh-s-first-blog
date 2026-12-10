@@ -5,6 +5,7 @@ description: 'Hot 100 T1 哈希算法题解'
 image: ''
 tags: [题解]
 category: '学习'
+series: "hot100"
 draft: false 
 lang: ''
 ---
