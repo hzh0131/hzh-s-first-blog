@@ -1,0 +1,36 @@
+---
+import Blog from '@/components/v3/blog';
+import {topics} from '@/lib/notes';
+import {renderPost} from '@/lib/render-post';
+import {getSortedPosts} from '@/utils/content-utils';
+import '@/components/v3/globals.css';
+import '@/components/v3/transitions.css';
+
+export async function getStaticPaths(){
+ const notes=(await getSortedPosts()).map(renderPost);
+ const routes=[
+  ['', '工程笔记'],['about','关于'],['archive','归档'],['series','专题'],['lab','缓存实验室'],
+  ...topics.map(t=>['series/'+t.id,t.label]),
+  ...notes.map(n=>['posts/'+n.slug,n.title,n.intro])
+ ];
+ return routes.map(([path,title,description])=>({
+   params:{path:path||undefined},props:{path,title,description,notes}
+ }));
+}
+const {path,title,description,notes}=Astro.props;
+const canonical=new URL(Astro.url.pathname,Astro.site);
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width,initial-scale=1" />
+ <title>{path ? title+' · hzh.blog':'hzh.blog · 工程笔记'}</title>
+ <meta name="description" content={description||'hzh 的计算机系统与算法笔记，附可交互的缓存实验、知识图谱与代码示例。'} />
+ <link rel="canonical" href={canonical} />
+ <link rel="icon" href="/favicon.svg" />
+ <link rel="alternate" type="application/rss+xml" title="hzh.blog" href="/rss.xml" />
+ <script is:inline>try{document.documentElement.classList.toggle('dark',localStorage.getItem('hzh-theme')==='dark')}catch{}</script>
+</head>
+<body><Blog path={path} notes={notes} client:load /></body>
+</html>

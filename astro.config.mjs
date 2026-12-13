@@ -1,9 +1,9 @@
 import sitemap from "@astrojs/sitemap";
 import svelte from "@astrojs/svelte";
-import tailwind from "@astrojs/tailwind";
+
 import { pluginCollapsibleSections } from "@expressive-code/plugin-collapsible-sections";
 import { pluginLineNumbers } from "@expressive-code/plugin-line-numbers";
-import swup from "@swup/astro";
+import react from "@astrojs/react";
 import expressiveCode from "astro-expressive-code";
 import icon from "astro-icon";
 import { defineConfig } from "astro/config";
@@ -24,8 +24,8 @@ import { remarkExcerpt } from "./src/plugins/remark-excerpt.js";
 import { remarkReadingTime } from "./src/plugins/remark-reading-time.mjs";
 import { pluginCustomCopyButton } from "./src/plugins/expressive-code/custom-copy-button.js";
 
-// 部署地址：默认走 Cloudflare；构建时可用环境变量覆盖（Gitee Pages 需要子路径 + 完整站点地址）
-// 例：SITE_URL="https://hzh0131.gitee.io/hzh-s-first-blog/" BASE_PATH="/hzh-s-first-blog"
+// GitHub Pages 使用自定义域名，站内导航以根路径为基准。
+
 const site = process.env.SITE_URL ?? "https://hzhblog.cn/";
 const base = process.env.BASE_PATH ?? "/";
 
@@ -40,23 +40,7 @@ export default defineConfig({
 		assets: "assets",
 	},
 	integrations: [
-		tailwind({
-			nesting: true,
-		}),
-		swup({
-			theme: false,
-			animationClass: "transition-swup-", // see https://swup.js.org/options/#animationselector
-			// the default value `transition-` cause transition delay
-			// when the Tailwind class `transition-all` is used
-			containers: ["main", "#toc"],
-			smoothScrolling: true,
-			cache: true,
-			preload: true,
-			accessibility: true,
-			updateHead: true,
-			updateBodyClass: false,
-			globalInstance: true,
-		}),
+		react(),
 		icon({
 			include: {
 				"preprocess: vitePreprocess(),": ["*"],

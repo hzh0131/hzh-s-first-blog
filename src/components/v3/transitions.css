@@ -1,0 +1,157 @@
+html {
+  scrollbar-gutter: stable;
+}
+main[tabindex="-1"]:focus,
+section[tabindex="-1"]:focus {
+  outline: none;
+}
+nav .active:after {
+  display: none;
+}
+.nav-cursor {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--teal);
+  border-radius: 3px 3px 0 0;
+  pointer-events: none;
+}
+.feed > .tabs button {
+  position: relative;
+  isolation: isolate;
+  transition: color 0.18s;
+}
+.feed > .tabs button[aria-pressed="true"] {
+  background: var(--wash);
+}
+.tab-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--teal);
+  pointer-events: none;
+}
+.note h3 a,
+.prose h1,
+.meta {
+  width: fit-content;
+  max-width: 100%;
+}
+.note h3 a {
+  display: block;
+}
+@media (max-width: 760px) {
+  .nav-cursor {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-morph]::view-transition {
+    pointer-events: none;
+  }
+  :root[data-morph] {
+    --travel: 395ms;
+    --ease: cubic-bezier(0.22, 0.78, 0.18, 1);
+    --shift: 14px;
+  }
+  :root[data-morph="back"] {
+    --shift: -13px;
+    --travel: 350ms;
+  }
+  :root[data-morph="list"] {
+    --shift: 0px;
+    --travel: 310ms;
+  }
+  :root[data-morph]::view-transition-group(*) {
+    animation-duration: var(--travel);
+    animation-timing-function: var(--ease);
+  }
+  :root[data-morph]::view-transition-image-pair(*) {
+    isolation: isolate;
+  }
+  :root[data-morph]::view-transition-old(root) {
+    animation: leave-page 165ms ease-out both;
+    mix-blend-mode: normal;
+  }
+  :root[data-morph]::view-transition-new(root) {
+    animation: enter-page 320ms var(--ease) 52ms both;
+    mix-blend-mode: normal;
+  }
+  :root[data-morph]::view-transition-group(masthead) {
+    z-index: 3;
+  }
+  :root[data-morph]::view-transition-group(selection) {
+    z-index: 4;
+  }
+  :root[data-morph]::view-transition-group(filter) {
+    z-index: 1;
+  }
+  :root[data-morph]::view-transition-group(headline),
+  :root[data-morph]::view-transition-group(byline),
+  :root[data-morph]::view-transition-group(abstract) {
+    z-index: 2;
+  }
+  :root[data-morph]::view-transition-old(headline),
+  :root[data-morph]::view-transition-new(headline),
+  :root[data-morph]::view-transition-old(byline),
+  :root[data-morph]::view-transition-new(byline),
+  :root[data-morph]::view-transition-old(abstract),
+  :root[data-morph]::view-transition-new(abstract) {
+    height: 100%;
+    width: 100%;
+    object-fit: contain;
+    object-position: 0 0;
+  }
+  :root[data-morph]::view-transition-old(abstract) {
+    animation: disappear 130ms ease-out both;
+  }
+  :root[data-morph]::view-transition-new(abstract) {
+    animation: appear 200ms ease-out 130ms both;
+  }
+  :root[data-morph]::view-transition-old(headline) {
+    animation: disappear 200ms ease-out 70ms both;
+  }
+  :root[data-morph]::view-transition-new(headline) {
+    animation: appear 215ms ease-in 65ms both;
+  }
+  :root[data-morph]::view-transition-group(headline) {
+    animation-timing-function: cubic-bezier(0.22, 0.72, 0.23, 1);
+  }
+  :root[data-morph]::view-transition-old(*):only-child {
+    animation: leave-page 150ms ease-out both;
+  }
+  :root[data-morph]::view-transition-new(*):only-child {
+    animation: enter-page 235ms var(--ease) 70ms both;
+  }
+  @keyframes disappear {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes leave-page {
+    to {
+      opacity: 0;
+      transform: translateY(calc(-1 * var(--shift)));
+    }
+  }
+  @keyframes enter-page {
+    from {
+      opacity: 0;
+      transform: translateY(var(--shift));
+    }
+  }
+  dialog[open]::backdrop {
+    animation: appear 0.23s ease both;
+  }
+  dialog.exiting::backdrop {
+    animation: disappear 0.2s ease both;
+  }
+}

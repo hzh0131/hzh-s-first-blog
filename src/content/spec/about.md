@@ -7,7 +7,7 @@
 ## 关于本站
 
 使用 [Astro](https://astro.build) + [Fuwari](https://github.com/saicaca/fuwari) 构建，
-部署在 Cloudflare Pages。
+部署在 GitHub Pages。
 
 ## 联系我
 
