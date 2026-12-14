@@ -1,4 +1,6 @@
 "use client";
+import { installEdges } from "./edges";
+import "katex/dist/katex.min.css";
 import { useEffect, useRef, useState } from "react";
 import {
   Archive,
@@ -92,7 +94,7 @@ function Hero() {
           <span>hzh</span>@blog<span>:~$</span> <b>cat README.md</b>
         </div>
         <h1>
-          hzh 的技术笔记<span className="cursor">_</span>
+          hzh 的技术笔记
         </h1>
         <p>把底层知识，写成可复现的工程笔记。</p>
         <div className="facts">
@@ -625,6 +627,7 @@ export default function Blog({
     U(false);
   });
   const path = page.path;
+  useEffect(installEdges, [path, page.search, modal]);
   const activity = useActivity();
   const n = notes.find((v) => path === "posts/" + v.slug);
   useEffect(() => {
@@ -653,6 +656,7 @@ export default function Blog({
   };
   return (
     <Library.Provider value={notes}>
+      <div className="scroll-veil" aria-hidden="true" />
       <header>
         <div className="wrap top">
           <Brand />

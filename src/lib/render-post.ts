@@ -1,3 +1,4 @@
+import katex from "katex";
 import MarkdownIt from "markdown-it";
 import Slugger from "github-slugger";
 import type { CollectionEntry } from "astro:content";
@@ -20,6 +21,27 @@ export function renderPost(entry: CollectionEntry<"posts">): Note {
   const toc: Note["toc"] = [];
   const slugs = new Slugger();
   const parser = new MarkdownIt({ html: false, linkify: true });
+  if (slug === "csapp-cache-lab") {
+    // Resolve TeX before Markdown consumes escapes, subscripts or emphasis.
+    // Code spans and fenced code are handled separately by MarkdownIt.
+    parser.inline.ruler.before("escape", "tex", (state, silent) => {
+      const { src, pos, posMax } = state;
+      if (src[pos] !== "$") return false;
+      const display = src[pos + 1] === "$";
+      const delimiter = display ? "$$" : "$";
+      const start = pos + delimiter.length;
+      const end = src.indexOf(delimiter, start);
+      if (end < start || end + delimiter.length > posMax) return false;
+      const tex = src.slice(start, end).trim();
+      if (!tex || (!display && tex.includes("\n"))) return false;
+      if (!silent) state.push("tex", "", 0).content = katex.renderToString(tex, {
+        displayMode: display, strict: "ignore", trust: false,
+      });
+      state.pos = end + delimiter.length;
+      return true;
+    });
+    parser.renderer.rules.tex = (tokens, i) => tokens[i].content;
+  }
   parser.renderer.rules.heading_open = (tokens, i, options, _env, renderer) => {
     const token = tokens[i],
       title = tokens[i + 1].content.replaceAll("`", "");

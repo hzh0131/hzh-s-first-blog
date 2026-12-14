@@ -14,7 +14,7 @@ const articleIds = [
   "cache-lab-transpose",
   "xv6-pgaccess",
   "calculator-stack",
-  "cache-simulator",
+  "csapp-cache-lab",
   "sysinfo_lab题解",
   "trace_lab题解",
   "prime_lab题解",

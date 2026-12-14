@@ -275,11 +275,6 @@ nav .active:after {
   margin: 13px 0 6px;
   line-height: 1.33;
 }
-.cursor {
-  margin-left: 8px;
-  font-family: var(--mono);
-  color: #48e3bd;
-}
 .pitch p {
   font-size: 1.105rem;
   letter-spacing: 0.025em;
@@ -1250,9 +1245,6 @@ summary {
     font-size: clamp(1.45rem, 6.1vw, 2rem);
     margin: 12px 0 8px;
   }
-  .cursor {
-    margin-left: 4px;
-  }
   .prompt {
     font-size: 0.76rem;
   }
@@ -1774,4 +1766,44 @@ dialog:has(.big) .close {
   display: inline-flex;
   align-items: center;
   gap: 5px;
+}
+
+/* Feather the very top of the viewport, leaving the page and links interactive. */
+.scroll-veil {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 11;
+  height: clamp(26px, 4.5vh, 44px);
+  pointer-events: none;
+  opacity: 0;
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  mask-image: linear-gradient(#000, #0008 38%, transparent);
+}
+.markdown .katex-display {
+  overflow-x: auto;
+  padding-block: .35em;
+}
+.markdown .katex { font-size: 1.08em; }
+
+@media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :where(.note, .box, .archive a, .series section > a, footer.wrap, .toc .react,
+         #discussion, details, .comment, .find, .search) { position: relative; }
+  [data-lit]::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border: inherit;
+    border-radius: inherit;
+    border-color: #48ccb4;
+    pointer-events: none;
+    mask-image: radial-gradient(145px circle at var(--edge-x) var(--edge-y),
+      #0007, #0003 48%, transparent);
+  }
+  :is(header, .note, .find, .archive a)[data-lit]::after { inset: 0 0 -1px; }
+  :is(.series section > a, footer.wrap, .toc .react,
+      #discussion, details, .comment)[data-lit]::after { inset: -1px 0 0; }
+}
+@media print {
+  .scroll-veil, [data-lit]::after { display: none; }
 }
