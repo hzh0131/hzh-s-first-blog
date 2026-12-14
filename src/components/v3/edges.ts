@@ -18,10 +18,10 @@ export function installEdges() {
     if (active && mouse.matches) {
       document.querySelectorAll<HTMLElement>(blocks).forEach(el => {
         const r = el.getBoundingClientRect();
-        if (r.width && x >= r.left - 145 && x <= r.right + 145 &&
-            y >= r.top - 145 && y <= r.bottom + 145 &&
+        if (r.width && x >= r.left - 160 && x <= r.right + 160 &&
+            y >= r.top - 160 && y <= r.bottom + 160 &&
             Math.min(Math.abs(y-r.top), Math.abs(y-r.bottom),
-                     Math.abs(x-r.left), Math.abs(x-r.right)) < 145) near.set(el, r);
+                     Math.abs(x-r.left), Math.abs(x-r.right)) < 160) near.set(el, r);
       });
     }
     lit.forEach(el => { if (!near.has(el)) clear(el); });
