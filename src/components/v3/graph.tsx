@@ -23,8 +23,6 @@ const articleIds = [
   "xv6-trap-notes",
   "xv6-traps-lab",
   "xv6-traps-lab",
-  "third-post",
-  "second-post",
 ];
 const tagPts: [number, number, number, string][] = [
   [33, 111, 0, "矩阵转置"],
