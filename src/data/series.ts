@@ -21,7 +21,14 @@ export const seriesList: SeriesMeta[] = [
 		description:
 			"从 trace 到 primes，逐步拆解 xv6 的系统调用链路、进程结构与并发原语，每个实验都留了可复现的修改清单。",
 		order: 1,
-		sequence: ["trace_lab题解", "sysinfo_lab题解", "prime_lab题解"],
+		sequence: [
+			"trace_lab题解",
+			"sysinfo_lab题解",
+			"prime_lab题解",
+			"xv6-pgaccess",
+			"xv6-trap-notes",
+			"xv6-traps-lab",
+		],
 	},
 	{
 		id: "hot100",
