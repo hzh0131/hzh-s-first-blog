@@ -3,7 +3,7 @@ title: "xv6 Traps Lab 题解：Backtrace 与 Alarm"
 published: 2026-12-18
 description: "记录 xv6 2021 Traps Lab 中 Backtrace 与 Alarm 的实现过程、关键代码、调试经历，以及对 tick 计数、uservec 和 userret 函数指针 fn 的理解。"
 image: ""
-tags: ["xv6", "RISC-V", "操作系统", "Lab题解"]
+tags: ["xv6", "RISC-V", "操作系统", "Lab题解", "Backtrace", "Alarm"]
 category: "学习"
 series: "xv6"
 draft: false
