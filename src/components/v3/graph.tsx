@@ -17,10 +17,12 @@ const articleIds = [
   "csapp-cache-lab",
   "sysinfo_lab题解",
   "trace_lab题解",
+  "prime_lab题解",
+  "third-post",
+  "second-post",
   "xv6-trap-notes",
   "xv6-traps-lab",
   "xv6-traps-lab",
-  "prime_lab题解",
   "third-post",
   "second-post",
 ];
@@ -49,11 +51,11 @@ const leaves: [number, number, string, number][] = [
   [300, 57, "内存", -1],
   [299, 130, "Trace", 1],
   [184, 91, "管道", 1],
+  [291, 237, "双指针", 1],
+  [183, 216, "哈希表", 1],
   [272, 193, "Trap", 1],
   [226, 246, "Backtrace", 1],
   [305, 246, "Alarm", 1],
-  [291, 237, "双指针", 1],
-  [183, 216, "哈希表", 1],
 ];
 const colors = ["#00af91", "#4981eb", "#ef993b", "#9560e9"];
 const dark = ["#04655b", "#1439a0", "#a44408", "#56249a"];
