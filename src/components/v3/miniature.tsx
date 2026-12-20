@@ -65,6 +65,41 @@ function model(slug: string) {
               i === 0 || j === 0 ? 3 : 5,
             );
       break;
+    case "xv6-trap-notes":
+      // Two privilege levels joined by the illuminated trap vector.
+      for (const z of [-21, 12]) {
+        box(0, 0, z, 61, 52, 5, z < 0 ? 3 : 4);
+        box(0, 0, z + 3, 54, 45, 2, 5);
+        for (const side of [-1, 1]) {
+          for (let k = -1; k <= 1; k++) {
+            box(side * 22, k * 12, z + 5, 5, 7, 2, 3);
+            box(side * 16, k * 12, z + 4.4, 7, 1.6, 0.8, 4);
+          }
+        }
+        box(0, 0, z + 5, 24, 26, 3, 3);
+        box(0, 0, z + 7, 16, 18, 1.5, 4);
+      }
+      break;
+    case "xv6-traps-lab":
+      // An offset stack of saved frames. Its timer is drawn above the stack.
+      for (let j = 0; j < 4; j++) {
+        const x = -16 + j * 4,
+          y = 5 - j * 4,
+          z = j * 13 - 21;
+        box(x, y, z, 47, 39, 7, j % 2 ? 5 : 4);
+        box(x - 16, y, z + 4, 8, 31, 1.5, 3);
+        for (let k = -1; k <= 1; k++)
+          box(
+            x + 5,
+            y + k * 9,
+            z + 4,
+            k === 1 ? 16 : 24,
+            4,
+            1.5,
+            k === -1 ? 3 : 4,
+          );
+      }
+      break;
     case "xv6-pgaccess":
       for (let i = -1; i <= 1; i++) {
         box(0, 0, i * 21, 61, 61, 4, 4);
@@ -204,6 +239,82 @@ function project(
     }
   }
 }
+// Keep the signal and the timer in the same moving coordinate system as the blocks.
+function trapDetail(
+  g: CanvasRenderingContext2D,
+  slug: string,
+  a: number,
+  e: number,
+  t: number,
+  mix: number,
+) {
+  g.save();
+  g.lineJoin = g.lineCap = "round";
+  if (slug === "xv6-trap-notes") {
+    const h = Math.cos(e);
+    // Show the path through both decks, then its entry point in the plan view.
+    g.translate(0, -19 * h);
+    g.fillStyle = "#24d9bd";
+    g.strokeStyle = "#15496c";
+    g.lineWidth = 1.1;
+    g.beginPath();
+    g.moveTo(0, -23 * h - 4);
+    g.lineTo(10, -9 * h + 1);
+    g.lineTo(4, -9 * h + 1);
+    g.lineTo(4, 34 * h + 10);
+    g.lineTo(-4, 34 * h + 10);
+    g.lineTo(-4, -9 * h + 1);
+    g.lineTo(-10, -9 * h + 1);
+    g.closePath();
+    g.fill();
+    g.stroke();
+    g.strokeStyle = "#e7fffa";
+    g.lineWidth = 2;
+    const offset = (Math.sin(t * 2) + 1) * 0.5;
+    g.beginPath();
+    g.moveTo(0, 6 + (25 - 37 * offset) * h);
+    g.lineTo(0, -1 + (25 - 37 * offset) * h);
+    g.stroke();
+  } else {
+    g.translate(
+      30 * Math.cos(a) + 9 * Math.sin(a),
+      (30 * Math.sin(a) - 9 * Math.cos(a)) * Math.sin(e) - 6 * Math.cos(e),
+    );
+    g.rotate((a - 0.74) * 0.2 * (1 - mix));
+    const disk = (r: number, y: number, fill: string) => {
+      g.fillStyle = fill;
+      g.strokeStyle = "#254e83";
+      g.lineWidth = 1.3;
+      g.beginPath();
+      g.arc(0, y, r, 0, Math.PI * 2);
+      g.fill();
+      g.stroke();
+    };
+    disk(19, 3 * (1 - mix), "#cf7831");
+    disk(19, 0, "#ffc061");
+    disk(15, 0, "#fffced");
+    for (let i = 0; i < 12; i++) {
+      g.rotate(Math.PI / 6);
+      g.fillStyle = "#46638e";
+      g.fillRect(-0.7, -13, 1.4, i % 3 === 2 ? 3.4 : 1.7);
+    }
+    g.lineWidth = 2.2;
+    g.beginPath();
+    g.moveTo(-6, -4);
+    g.lineTo(0, 0);
+    g.lineTo(5, -8);
+    g.stroke();
+    g.rotate(t * 0.94);
+    g.lineWidth = 1.2;
+    g.strokeStyle = "#d7652c";
+    g.beginPath();
+    g.moveTo(0, 3);
+    g.lineTo(0, -12);
+    g.stroke();
+    disk(1.8, 0, "#ffac49");
+  }
+  g.restore();
+}
 export function Miniature({ note }: { note: Note }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const [above, toggle] = useState(false);
@@ -274,6 +385,8 @@ export function Miniature({ note }: { note: Note }) {
         const scale = (note.slug === "trace_lab题解" ? 1.1 : 1.19) + mix * 0.14;
         g.scale(scale, scale);
         project(g, blocks, a, e, p);
+        if (note.slug === "xv6-trap-notes" || note.slug === "xv6-traps-lab")
+          trapDetail(g, note.slug, a, e, t, mix);
       },
       30,
     );

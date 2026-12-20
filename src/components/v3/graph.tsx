@@ -1,73 +1,29 @@
 "use client";
-import { useId, useRef, useState, useEffect } from "react";
-import { topics, urlFor, tagsOf } from "@/lib/notes";
+import { useId, useMemo, useRef, useState, useEffect } from "react";
+import { topics } from "@/lib/notes";
 import { useNotes } from "./library";
-import { Network, Maximize2, RotateCcw } from "lucide-react";
+import { Network, Maximize2, RotateCcw, Plus, Minus } from "lucide-react";
 import { animate, limit } from "./motion";
-const pos = [
-  [90, 85, 30],
-  [251, 87, -13],
-  [98, 199, -16],
-  [247, 204, 23],
-];
-const articleIds = [
-  "cache-lab-transpose",
-  "xv6-pgaccess",
-  "calculator-stack",
-  "csapp-cache-lab",
-  "sysinfo_lab题解",
-  "trace_lab题解",
-  "prime_lab题解",
-  "third-post",
-  "second-post",
-  "xv6-trap-notes",
-  "xv6-traps-lab",
-  "xv6-traps-lab",
-];
-const tagPts: [number, number, number, string][] = [
-  [33, 111, 0, "矩阵转置"],
-  [86, 29, 0, "LRU"],
-  [134, 99, 0, "性能优化"],
-  [267, 30, 1, "RISC-V"],
-  [222, 144, 1, "系统调用"],
-  [306, 96, 1, "进程"],
-  [166, 68, 1, "内存管理"],
-  [294, 25, 1, "Trap"],
-  [322, 211, 1, "Backtrace"],
-  [265, 274, 1, "Alarm"],
-  [44, 223, 2, "表达式解析"],
-  [132, 249, 2, "栈"],
-  [93, 153, 2, "数据结构"],
-  [304, 177, 3, "双指针"],
-  [225, 259, 3, "数组"],
-];
-const leaves: [number, number, string, number][] = [
-  [52, 45, "矩阵转置", -1],
-  [213, 42, "页表", -1],
-  [44, 167, "泛型栈", 1],
-  [139, 53, "Cache", -1],
-  [300, 57, "内存", -1],
-  [299, 130, "Trace", 1],
-  [184, 91, "管道", 1],
-  [291, 237, "双指针", 1],
-  [183, 216, "哈希表", 1],
-  [272, 193, "Trap", 1],
-  [226, 246, "Backtrace", 1],
-  [305, 246, "Alarm", 1],
-];
+import {
+  edge,
+  centers,
+  constellation,
+  project,
+  width,
+  height,
+} from "./constellation";
+const stars = Array.from({ length: 180 }, (_, i) => [
+  ((Math.sin(i * 513.9) + 1) * 781) % width,
+  ((Math.sin(i * 124.7) + 1) * 917) % height,
+  0.35 + (i % 9) * 0.088,
+]);
+type View = { x: number; y: number; zoom: number };
+function destination(k: number): View {
+  const [x, y] = centers[k] ?? [width / 2, height / 2];
+  return { x, y, zoom: k < 0 ? 1 : 1.64 };
+}
 const colors = ["#00af91", "#4981eb", "#ef993b", "#9560e9"];
 const dark = ["#04655b", "#1439a0", "#a44408", "#56249a"];
-type Vec = [number, number, number];
-function project([x, y, z]: number[], a: number, b: number): Vec {
-  const u = x - 170,
-    v = y - 141;
-  const dx = Math.cos(a) * u + z * Math.sin(a),
-    depth = Math.cos(a) * z - u * Math.sin(a);
-  const dy = Math.cos(b) * v - depth * Math.sin(b),
-    dz = depth * Math.cos(b) + v * Math.sin(b);
-  const size = 780 / (780 - dz);
-  return [170 + dx * size, 141 + dy * size, size];
-}
 export type OpenGraph = (topic?: number) => void;
 export function Graph({
   large = false,
@@ -79,135 +35,121 @@ export function Graph({
   initial?: number;
 }) {
   const notes = useNotes();
-  const tags = tagsOf(notes);
+  const { dots, links, top, bottom } = useMemo(
+    () => constellation(notes),
+    [notes],
+  );
   const id = "ball" + useId().replace(/[^a-zA-Z0-9]/g, "");
-  const [focus, F] = useState(initial);
-  const root = useRef<HTMLDivElement>(null),
-    aim = useRef([0, 0]),
-    node = useRef<(SVGGElement | null)[]>([]),
-    lines = useRef<(SVGLineElement | null)[]>([]);
-  const target = useRef(initial);
-  const links = [
-    [0, 1],
-    [0, 2],
-    [1, 2],
-    [1, 3],
-    [2, 3],
-  ];
-  const dots = [
-    ...pos.map(([x, y, z], i) => ({
-      pt: [x, y, z],
-      i,
-      label: topics[i].short,
-      dy: 1,
-      href: "",
-      name: topics[i].label,
-    })),
-    ...leaves.flatMap(([x, y, label, dy], idx) => {
-      const n = notes.find((n) => n.slug === articleIds[idx]);
-      if (!n) return [];
-      return {
-        pt: [x, y, Math.cos(idx * 3.8) * 38],
-        i: topics.findIndex((t) => t.id === n.topic),
-        label,
-        dy,
-        href: urlFor(n),
-        name: n.title,
-      };
-    }),
-    ...tagPts
-      .filter(([, , , tag]) => tags.includes(tag))
-      .map(([x, y, i, tag], idx) => ({
-        pt: [x, y, Math.sin(idx * 2.7) * 50],
-        i,
-        label: "",
-        dy: 0,
-        href: "/?tag=" + encodeURIComponent(tag) + "#feed",
-        name: "标签 " + tag,
-      })),
-  ];
-  dots.slice(4).forEach((d, k) => links.push([d.i, k + 4]));
-  useEffect(() => {
-    const el = root.current!,
-      amount = pos.map(() => 0);
-    const dialog = el.closest("dialog");
-    const collapse = () => {
-      target.current = -1;
-      F(-1);
+  const [focus, setFocus] = useState(initial);
+  const root = useRef<HTMLDivElement>(null);
+  const sky = useRef<SVGGElement>(null);
+  const world = useRef<SVGGElement>(null);
+  const aim = useRef([0, 0]);
+  const node = useRef<(SVGGElement | null)[]>([]);
+  const lines = useRef<(SVGPathElement | null)[]>([]);
+  const camera = useRef({ x: width / 2, y: height / 2, zoom: 1 });
+  const goal = useRef(destination(initial));
+  const selected = useRef(initial);
+  const drag = useRef<{
+    id: number;
+    x: number;
+    y: number;
+    origin: View;
+    active: boolean;
+  } | null>(null);
+  const moved = useRef(false);
+
+  function lookAt(k: number) {
+    goal.current = destination(k);
+    selected.current = k;
+    setFocus(k);
+  }
+  function select(k: number) {
+    if (!large) expand?.(k);
+    else lookAt(focus === k ? -1 : k);
+  }
+  function move({ x, y, zoom }: View) {
+    goal.current = {
+      x: Math.max(0, Math.min(width, x)),
+      y: Math.max(top, Math.min(bottom, y)),
+      zoom: Math.max(0.8, Math.min(2.5, zoom)),
     };
+  }
+  function zoomBy(factor: number) {
+    move({ ...goal.current, zoom: goal.current.zoom * factor });
+  }
+  function finish() {
+    drag.current = null;
+    root.current?.classList.remove("panning");
+  }
+  useEffect(() => {
+    const el = root.current!;
+    const dialog = el.closest("dialog");
+    const collapse = () => lookAt(-1);
     dialog?.addEventListener("collapse-graph", collapse);
+    return () => dialog?.removeEventListener("collapse-graph", collapse);
+  }, []);
+
+  useEffect(() => {
+    const el = root.current!;
+    const amount = centers.map(() => 0);
     let a = 0,
       b = 0,
       prev = "";
-    const stop = animate(
+    return animate(
       el,
       (t, reduced, dt) => {
-        const chosen = target.current;
-        if (reduced && prev === String(chosen)) return;
-        prev = String(chosen);
-        a +=
-          ((reduced ? 0 : aim.current[0] + 0.075 * Math.sin(0.61 * t)) - a) *
-          0.16;
-        b +=
-          ((reduced ? 0 : aim.current[1] + 0.057 * Math.cos(0.53 * t)) - b) *
-          0.16;
-        const blend = reduced ? 1 : 1 - Math.exp(-9 * dt);
-        for (let j = 0; j < 4; j++) {
-          const dest = Number(chosen === j);
-          amount[j] += (dest - amount[j]) * blend;
-          if (Math.abs(amount[j] - dest) < 0.005) amount[j] = dest;
+        const chosen = selected.current;
+        const v = camera.current,
+          dest = goal.current;
+        if (reduced) {
+          const key = [dest.x, dest.y, dest.zoom, chosen].join();
+          if (key === prev) return;
+          prev = key;
+        } else prev = "";
+        const blend = reduced ? 1 : 1 - Math.exp(-10 * dt);
+        for (const key of ["x", "y", "zoom"] as const) {
+          v[key] += (dest[key] - v[key]) * (drag.current?.active ? 1 : blend);
+          if (Math.abs(v[key] - dest[key]) < 0.001) v[key] = dest[key];
         }
-        const projected = dots.map(({ pt }, k) => {
-          const focused = amount.reduce((sum, x) => sum + x, 0);
-          const adjusted = pt.slice();
-          if (k === 10) {
-            adjusted[0] += 18 * focused;
-            adjusted[1] -= 7 * focused;
-          }
-          if (k === 12) {
-            adjusted[0] -= 5 * focused;
-            adjusted[1] += 15 * focused;
-          }
-          if (k === 9) {
-            adjusted[0] += 4 * focused;
-          }
-          const [x, y, z] = project(adjusted, a, b),
-            w = amount[k] || 0;
-          const xyz = [
-            x * (1 - w) + 170 * w,
-            y * (1 - w) + 141 * w,
-            z * (1 - w) + 1.45 * w,
-          ];
+        const dx = width / 2 - v.x * v.zoom,
+          dy = height / 2 - v.y * v.zoom;
+        world.current?.setAttribute(
+          "transform",
+          `translate(${dx} ${dy}) scale(${v.zoom})`,
+        );
+        a = reduced
+          ? 0
+          : a + (aim.current[0] + 0.075 * Math.sin(0.61 * t) - a) * 0.16;
+        b = reduced
+          ? 0
+          : b + (aim.current[1] + 0.057 * Math.cos(0.53 * t) - b) * 0.16;
+        sky.current?.setAttribute(
+          "transform",
+          `translate(${((width / 2 - v.x) * 0.22 + a * 16) % width} ${((height / 2 - v.y) * 0.22 + b * 16) % height})`,
+        );
+        amount.forEach((value, i) => {
+          amount[i] += (Number(chosen === i) - value) * blend;
+        });
+        const projected = dots.map((dot, k) => {
+          const [px, py, radius] = project(dot, k, a, b, amount[dot.i]);
           node.current[k]?.setAttribute(
             "transform",
-            "translate(" + xyz[0] + " " + xyz[1] + ") scale(" + xyz[2] + ")",
+            `translate(${px} ${py}) scale(${radius})`,
           );
-          return xyz;
+          return [px, py];
         });
         links.forEach(([from, to], k) => {
-          const line = lines.current[k];
-          if (!line) return;
-          [from, to].forEach((idx, j) => {
-            line.setAttribute("x" + (j + 1), String(projected[idx][0]));
-            line.setAttribute("y" + (j + 1), String(projected[idx][1]));
-          });
+          lines.current[k]?.setAttribute(
+            "d",
+            edge(k, projected[from], projected[to]),
+          );
         });
       },
       50,
     );
-    return () => {
-      stop();
-      dialog?.removeEventListener("collapse-graph", collapse);
-    };
-  }, []);
-  function select(k: number) {
-    if (!large) {
-      expand?.(k);
-      return;
-    }
-    target.current = focus === k ? -1 : k;
-    F(target.current);
-  }
+  }, [dots, links]);
+
   return (
     <section className={"graph " + (large ? "big" : "box")}>
       <div className="row">
@@ -216,33 +158,147 @@ export function Graph({
           知识图谱
         </h2>
         {expand && (
-          <button
-            onClick={() => expand()}
-            aria-label="展开知识图谱"
-            className="icon"
-          >
-            <Maximize2 />
-          </button>
+          <div className="mapZoom">
+            <button
+              aria-label="重置星图"
+              title="重置星图"
+              onClick={() => lookAt(-1)}
+            >
+              <RotateCcw />
+            </button>
+            <button
+              onClick={() => expand()}
+              aria-label="展开知识图谱"
+              className="icon"
+            >
+              <Maximize2 />
+            </button>
+          </div>
         )}
       </div>
       <div
         className="network"
         ref={root}
+        tabIndex={0}
+        role="group"
+        aria-label="拖动或用方向键平移，按加减键缩放，Home 复位"
+        onDragStart={(e) => e.preventDefault()}
+        onPointerDown={(e) => {
+          if (!e.isPrimary || e.button !== 0) return;
+          moved.current = false;
+          drag.current = {
+            id: e.pointerId,
+            x: e.clientX,
+            y: e.clientY,
+            origin: { ...camera.current },
+            active: false,
+          };
+        }}
         onPointerMove={(e) => {
           const r = e.currentTarget.getBoundingClientRect();
-          aim.current = [
-            limit((e.clientX - r.left) / r.width - 0.5, 0.5) * 0.34,
-            limit((e.clientY - r.top) / r.height - 0.5, 0.5) * 0.3,
-          ];
+          const d = drag.current;
+          if (d && d.id === e.pointerId && (e.buttons & 1) !== 0) {
+            const dx = e.clientX - d.x,
+              dy = e.clientY - d.y;
+            if (!d.active && Math.hypot(dx, dy) < 5) return;
+            if (!d.active) {
+              e.currentTarget.setPointerCapture(e.pointerId);
+              e.currentTarget.classList.add("panning");
+              d.active = moved.current = true;
+              aim.current = [0, 0];
+            }
+            const unit = width / r.width / d.origin.zoom;
+            move({
+              x: d.origin.x - dx * unit,
+              y: d.origin.y - dy * unit,
+              zoom: d.origin.zoom,
+            });
+          } else if (e.pointerType !== "touch") {
+            aim.current = [
+              limit((e.clientX - r.left) / r.width - 0.5, 0.5) * 0.34,
+              limit((e.clientY - r.top) / r.height - 0.5, 0.5) * 0.3,
+            ];
+          }
         }}
-        onPointerLeave={() => (aim.current = [0, 0])}
+        onPointerUp={(e) => {
+          if (drag.current?.id === e.pointerId) finish();
+        }}
+        onPointerCancel={finish}
+        onLostPointerCapture={(e) => {
+          if (e.target === e.currentTarget) finish();
+        }}
+        onPointerLeave={() => {
+          aim.current = [0, 0];
+          if (!drag.current?.active) finish();
+        }}
+        onClickCapture={(e) => {
+          if (e.detail && moved.current) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        }}
+        onKeyDown={(e) => {
+          if (e.altKey || e.metaKey || e.ctrlKey) return;
+          const v = goal.current,
+            step = 56 / v.zoom;
+          switch (e.key) {
+            case "Home":
+              lookAt(-1);
+              break;
+            case "+":
+            case "=":
+              zoomBy(1.25);
+              break;
+            case "-":
+              zoomBy(0.8);
+              break;
+            case "ArrowUp":
+              move({ ...v, y: v.y - step });
+              break;
+            case "ArrowDown":
+              move({ ...v, y: v.y + step });
+              break;
+            case "ArrowLeft":
+              move({ ...v, x: v.x - step });
+              break;
+            case "ArrowRight":
+              move({ ...v, x: v.x + step });
+              break;
+            default:
+              return;
+          }
+          e.preventDefault();
+        }}
       >
         <svg
-          viewBox="0 0 340 282"
+          viewBox={`0 0 ${width} ${height}`}
           width="100%"
           aria-label="按专题和笔记浏览知识图谱"
         >
           <defs>
+            {colors.map((c, i) => (
+              <radialGradient key={i} id={id + "glow" + i}>
+                <stop offset=".4" stopColor={c} stopOpacity=".44" />
+                <stop offset="1" stopColor={c} stopOpacity="0" />
+              </radialGradient>
+            ))}
+            <pattern
+              id={id + "sky"}
+              width={width}
+              height={height}
+              patternUnits="userSpaceOnUse"
+            >
+              {stars.map(([x, y, r], k) => (
+                <circle
+                  key={k}
+                  cx={x}
+                  cy={y}
+                  r={r}
+                  fill="currentColor"
+                  opacity={0.22 + r * 0.35}
+                />
+              ))}
+            </pattern>
             {colors.map((c, i) => (
               <radialGradient key={i} id={id + i} cx="29%" cy="23%" r="82%">
                 <stop offset="0" stopColor="#fff" />
@@ -253,144 +309,201 @@ export function Graph({
               </radialGradient>
             ))}
           </defs>
-          {links.map(([from, to], k) => (
-            <line
-              key={k}
-              ref={(e) => {
-                lines.current[k] = e;
-              }}
-              x1={dots[from].pt[0]}
-              y1={dots[from].pt[1]}
-              x2={dots[to].pt[0]}
-              y2={dots[to].pt[1]}
-              stroke={k < 5 ? "var(--edge)" : colors[from]}
-              strokeWidth={to < 13 ? 1.4 : 1}
-              opacity={
-                focus < 0
-                  ? to < 13
-                    ? 0.6
-                    : 0.34
-                  : from === focus && to >= 4
-                    ? 0.44
-                    : 0.12
-              }
-              strokeDasharray={k < 5 ? "4 3" : undefined}
+          <g ref={sky} className="sky" aria-hidden="true">
+            <rect
+              x={-width}
+              y={-height}
+              width={width * 3}
+              height={height * 3}
+              fill={"url(#" + id + "sky)"}
             />
-          ))}
-          {dots.map(({ pt, i, dy, label, name, href }, k) => {
-            const major = k < 4,
-              chosen = k === focus,
-              r = major ? 16 : label ? 7 : 3.7,
-              c = colors[i];
-            const inside = (
-              <>
-                <title>{name}</title>
-                <circle r={r + 7} fill="transparent" />
-                {major && (
-                  <>
-                    <circle fill={c} opacity=".13" r={22} />
-                    <ellipse
-                      rx="21"
-                      ry="6"
-                      cy="15"
-                      fill={dark[i]}
-                      opacity=".12"
-                    />
-                  </>
-                )}
-                <circle r={r} fill={"url(#" + id + i + ")"} />
-                {major && (
-                  <g transform="rotate(-22)">
-                    <ellipse
-                      rx="24"
-                      ry="7"
-                      stroke={c}
-                      fill="none"
-                      strokeWidth=".7"
-                      opacity=".45"
-                    />
-                    <path
-                      d="M-24 0A24 7 0 0 0 24 0"
-                      fill="none"
-                      stroke="#ddfffc"
-                      strokeWidth="1.1"
-                    />
-                    <circle cx="21" cy="3.4" r="2.2" fill={c} />
-                  </g>
-                )}
-                {label && (
-                  <text
-                    y={major ? 37 : dy * 18 + 4}
-                    textAnchor="middle"
-                    className={major ? "strong" : ""}
-                  >
-                    {label}
-                  </text>
-                )}
-              </>
-            );
-            return (
-              <g
+          </g>
+          <g ref={world}>
+            {links.map(([from, to], k) => (
+              <path
                 key={k}
                 ref={(e) => {
-                  node.current[k] = e;
+                  lines.current[k] = e;
                 }}
-                transform={"translate(" + pt[0] + " " + pt[1] + ")"}
-                className={
-                  chosen
-                    ? "lit"
-                    : focus >= 0
-                      ? i === focus
-                        ? "related"
-                        : "faded"
-                      : ""
-                }
-                style={{ color: c }}
-              >
-                {major ? (
-                  <g
-                    className="topicBall"
-                    role="button"
-                    aria-label={"聚焦 " + label}
-                    aria-pressed={chosen}
-                    tabIndex={0}
-                    onClick={() => select(k)}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
-                        select(k);
-                      }
-                    }}
-                  >
-                    {inside}
-                  </g>
-                ) : (
-                  <a href={href} aria-label={name}>
-                    {inside}
-                  </a>
+                d={edge(
+                  k,
+                  [dots[from].x, dots[from].y],
+                  [dots[to].x, dots[to].y],
                 )}
-              </g>
-            );
-          })}
+                fill="none"
+                pointerEvents="none"
+                stroke={to < centers.length ? "var(--edge)" : colors[from]}
+                strokeWidth={dots[to].label ? 1.4 : 1}
+                opacity={
+                  focus < 0
+                    ? dots[to].label
+                      ? 0.6
+                      : 0.34
+                    : from === focus && to >= centers.length
+                      ? 0.44
+                      : 0.12
+                }
+                strokeDasharray={to < centers.length ? "4 3" : undefined}
+              />
+            ))}
+            {dots.map(({ x, y, i, dy, label, name, href }, k) => {
+              const major = k < centers.length,
+                chosen = k === focus,
+                r = major ? 16 : label ? 7 : 3.7,
+                c = colors[i];
+              const inside = (
+                <>
+                  <title>{name}</title>
+                  <circle r={r + (label ? 6 : 4)} fill="transparent" />
+                  {major && (
+                    <>
+                      <circle r={30} fill={"url(#" + id + "glow" + i + ")"} />
+                      <circle fill={c} opacity=".14" r={22} />
+                      <ellipse
+                        rx="21"
+                        ry="6"
+                        cy="15"
+                        fill={dark[i]}
+                        opacity=".12"
+                      />
+                    </>
+                  )}
+                  {!major && label && (
+                    <circle r={r + 4} fill={c} opacity=".13" />
+                  )}
+                  <circle r={r} fill={"url(#" + id + i + ")"} />
+                  {major && (
+                    <g transform="rotate(-22)">
+                      <ellipse
+                        rx="24"
+                        ry="7"
+                        stroke={c}
+                        fill="none"
+                        strokeWidth=".7"
+                        opacity=".45"
+                      />
+                      <path
+                        d="M-24 0A24 7 0 0 0 24 0"
+                        fill="none"
+                        stroke="#ddfffc"
+                        strokeWidth="1.1"
+                      />
+                      <circle cx="21" cy="3.4" r="2.2" fill={c} />
+                    </g>
+                  )}
+                  {label && (
+                    <text
+                      y={major ? 37 : dy * 18 + 4}
+                      textAnchor="middle"
+                      className={major ? "strong" : ""}
+                    >
+                      {label}
+                    </text>
+                  )}
+                </>
+              );
+              return (
+                <g
+                  key={k}
+                  ref={(e) => {
+                    node.current[k] = e;
+                  }}
+                  transform={"translate(" + x + " " + y + ")"}
+                  className={
+                    chosen
+                      ? "lit"
+                      : focus >= 0
+                        ? i === focus
+                          ? "related"
+                          : "faded"
+                        : ""
+                  }
+                  style={{ color: c }}
+                  onFocus={(e) => {
+                    if (!e.target.matches(":focus-visible") || drag.current)
+                      return;
+                    const v = camera.current;
+                    if (
+                      Math.abs(x - v.x) * v.zoom > width / 2 - 44 ||
+                      Math.abs(y - v.y) * v.zoom > height / 2 - 45
+                    )
+                      move({ ...v, x, y });
+                  }}
+                >
+                  {major ? (
+                    <g
+                      className="topicBall"
+                      role="button"
+                      aria-label={"聚焦 " + label}
+                      aria-pressed={chosen}
+                      tabIndex={0}
+                      onClick={() => select(k)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          select(k);
+                        }
+                      }}
+                    >
+                      {inside}
+                    </g>
+                  ) : (
+                    <a
+                      href={href}
+                      aria-label={label ? label + " · " + name : name}
+                    >
+                      {inside}
+                    </a>
+                  )}
+                </g>
+              );
+            })}
+          </g>
         </svg>
       </div>
       {large && (
-        <div className="graphActions">
-          {focus === -1 ? (
-            <span>点击大节点聚焦专题，点击文字小节点阅读笔记</span>
-          ) : (
-            <>
-              <button onClick={() => select(-1)}>
-                <RotateCcw />
-                重置
+        <>
+          <div className="mapTools">
+            <div className="mapTopics" aria-label="切换专题">
+              {centers.map((_, i) => (
+                <button
+                  key={i}
+                  aria-pressed={focus === i}
+                  onClick={() => select(i)}
+                >
+                  <i style={{ background: colors[i] }} />
+                  {topics[i].short}
+                </button>
+              ))}
+            </div>
+            <div className="mapZoom">
+              <button aria-label="缩小" onClick={() => zoomBy(0.8)}>
+                <Minus />
               </button>
+              <button aria-label="放大" onClick={() => zoomBy(1.25)}>
+                <Plus />
+              </button>
+              <button aria-label="重置" title="重置" onClick={() => lookAt(-1)}>
+                <RotateCcw />
+              </button>
+            </div>
+          </div>
+          <div className="graphActions">
+            {focus === -1 ? (
+              <span>
+                {top < 0 || bottom > height
+                  ? "上下拖动探索更多笔记"
+                  : "拖动探索星图"}{" "}
+                · 点大节点聚焦，点小节点读笔记
+              </span>
+            ) : (
               <a href={"/series/" + topics[focus].id + "/"}>
                 进入 {topics[focus].label} ·{" "}
                 {notes.filter((n) => n.topic === topics[focus].id).length} 篇
               </a>
-            </>
-          )}
-        </div>
+            )}
+          </div>
+        </>
       )}
     </section>
   );
