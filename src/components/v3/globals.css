@@ -1639,6 +1639,16 @@ summary {
 .network .topicBall {
   cursor: pointer;
 }
+.network .topicBall:focus,
+.network svg a:focus {
+  outline: none;
+}
+.network .topicBall:focus-visible > circle:first-of-type,
+.network svg a:focus-visible > circle:first-of-type {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 2;
+}
 .network .topicBall:hover,
 .network .topicBall:focus-visible {
   filter: brightness(1.13) drop-shadow(0 0 4px currentColor);
