@@ -521,12 +521,10 @@ aside {
 }
 .network {
   margin: 12px -7px 0;
-  background: radial-gradient(var(--dots) 0.9px, transparent 1px) 0 0/15px 15px;
-  border-radius: 8px;
 }
 .network svg {
   display: block;
-  overflow: visible;
+  overflow: hidden;
 }
 .network text {
   fill: var(--text);
@@ -1597,13 +1595,46 @@ summary {
 }
 .network {
   background:
-    radial-gradient(ellipse at 28% 30%, #0bddba10, transparent 48%),
-    radial-gradient(ellipse at 70% 66%, #4e8fff10, transparent 59%),
-    radial-gradient(var(--dots) 0.86px, transparent 1px) 0 0/16px 16px;
+    radial-gradient(ellipse at 22% 27%, #0cbda819, transparent 43%),
+    radial-gradient(ellipse at 81% 22%, #488eef21, transparent 48%),
+    radial-gradient(ellipse at 72% 85%, #9767ec16, transparent 43%), var(--wash);
+  cursor: grab;
+  overflow: hidden;
+  user-select: none;
+  touch-action: pan-y;
   isolation: isolate;
+  border-radius: 13px;
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+.dark .network {
+  background:
+    radial-gradient(ellipse at 22% 27%, #00cba621, transparent 43%),
+    radial-gradient(ellipse at 81% 22%, #3576ec30, transparent 48%),
+    radial-gradient(ellipse at 75% 85%, #8e4dff20, transparent 42%), #081524;
+}
+.network.panning,
+.network.panning * {
+  cursor: grabbing;
+}
+.network .sky {
+  color: #8daabd;
+  pointer-events: none;
+}
+.dark .network .sky {
+  color: #a7d6ff;
+}
+.network text {
+  font-size: 14px;
+  stroke: var(--wash);
+  stroke-width: 3.5px;
+}
+.dark .network text {
+  stroke: #0b1a2c;
+  fill: #d0e4f5;
 }
 .network svg .strong {
-  font-size: 14px;
+  font-size: 16px;
+  fill: var(--ink);
 }
 .network .topicBall {
   cursor: pointer;
@@ -1613,90 +1644,124 @@ summary {
   filter: brightness(1.13) drop-shadow(0 0 4px currentColor);
 }
 .network g.faded {
-  opacity: 0.32;
-  filter: saturate(0.47) brightness(0.76);
+  opacity: 0.26;
 }
 .network g.related {
-  opacity: 0.75;
+  opacity: 0.95;
 }
 .network g.faded:hover,
 .network g.related:hover,
 .network g:focus-within {
   opacity: 1;
-  filter: none;
 }
 .network g.lit {
-  filter: brightness(1.17) drop-shadow(0 0 6px currentColor);
+  filter: brightness(1.12) drop-shadow(0 0 5px currentColor);
 }
-.network g.lit text {
-  fill: var(--ink);
+.network g.lit .strong {
+  font-size: 12px;
+}
+.network g.lit .topicBall:hover {
+  filter: none;
 }
 .network g,
-.network line {
+.network path {
   transition:
     opacity 0.42s,
     filter 0.42s;
 }
-.graph.big .row,
-.graphActions {
+.graph.big .row {
   height: 42px;
 }
-.graph.big .network {
-  width: min(100%, calc((86dvh - 160px) * 1.2));
-  margin: 10px auto;
+dialog:has(.big) {
+  width: min(94%, 820px);
+  max-height: 94dvh;
 }
-.graphActions,
-.graphActions button {
+dialog:has(.big) .close {
+  top: 27px;
+}
+.graph.big .network {
+  width: min(100%, max(225px, calc((94dvh - 206px) * 1.14)));
+  max-width: none;
+  margin: 10px auto;
+  touch-action: none;
+}
+.mapTools,
+.mapZoom,
+.mapTopics,
+.mapTools button,
+.mapZoom button,
+.graphActions {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  font-size: 0.93rem;
+  gap: 6px;
+}
+.mapTools {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.mapTopics button,
+.mapZoom button {
+  font-size: 0.89rem;
+  padding: 0 10px;
+  height: 34px;
+  border-radius: 8px;
+  color: var(--text);
+}
+.mapTopics i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.mapZoom button {
+  padding: 0;
+  width: 33px;
   color: var(--muted);
+}
+.mapZoom button:hover,
+.mapTopics button:hover,
+.mapTopics [aria-pressed="true"] {
+  background: var(--wash);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+.graphActions {
+  min-height: 40px;
+  margin-top: 6px;
+  font-size: 0.91rem;
+  color: var(--muted);
+  text-align: center;
 }
 .graphActions a {
   border-radius: 7px;
-  padding: 7px 13px;
+  padding: 6px 14px;
   color: var(--paper);
   background: var(--teal);
-  margin-left: 12px;
 }
 .graphActions a:hover {
   background: #07987e;
   color: white;
 }
-dialog:has(.big) .close {
-  top: 27px;
-}
 @media (max-width: 575px) {
-  .graphActions,
-  .graphActions button {
-    font-size: 0.83rem;
-  }
-  .graphActions a {
-    padding: 6px 8px;
-    margin-left: 4px;
-  }
   dialog:has(.big) .close {
     top: 20px;
   }
-}
-.network g.faded {
-  filter: none;
-  opacity: 0.26;
-}
-.network g.faded circle,
-.network g.faded ellipse {
-  filter: none;
-}
-.network g.lit {
-  filter: brightness(1.18) drop-shadow(0 0 5px currentColor);
-}
-.network g.lit .strong {
-  font-size: 11px;
-}
-.network g.lit .topicBall:hover {
-  filter: none;
+  .mapTools,
+  .mapTopics,
+  .mapZoom {
+    gap: 1px;
+  }
+  .mapTopics button {
+    font-size: 0.78rem;
+    padding: 0 5px;
+    gap: 4px;
+  }
+  .mapZoom button {
+    width: 29px;
+  }
+  .graphActions {
+    font-size: 0.78rem;
+  }
 }
 @media (max-width: 740px) {
   .chronometer canvas {
