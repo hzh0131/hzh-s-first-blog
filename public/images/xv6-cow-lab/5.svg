@@ -1,0 +1,178 @@
+<svg width="451pt" height="1089pt"
+ viewBox="0.00 0.00 450.56 1088.56" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 1071.28)">
+<title>Sv39 三级页表与页内偏移</title>
+<polygon fill="#fafaff" stroke="transparent" points="-17.28,17.28 -17.28,-1071.28 433.28,-1071.28 433.28,17.28 -17.28,17.28"/>
+<g id="clust1" class="cluster">
+<title>cluster_PT</title>
+<path fill="#fafaff" stroke="#ccc5eb" d="M20,-488C20,-488 168,-488 168,-488 174,-488 180,-494 180,-500 180,-500 180,-745 180,-745 180,-751 174,-757 168,-757 168,-757 20,-757 20,-757 14,-757 8,-751 8,-745 8,-745 8,-500 8,-500 8,-494 14,-488 20,-488"/>
+<text text-anchor="middle" x="94" y="-741" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#413578">三级页表查询 walk()</text>
+</g>
+<!-- A -->
+<g id="node1" class="node">
+<title>A</title>
+<path fill="#dbeafe" stroke="#2563eb" d="M305,-1054C305,-1054 137,-1054 137,-1054 131,-1054 125,-1048 125,-1042 125,-1042 125,-999 125,-999 125,-993 131,-987 137,-987 137,-987 305,-987 305,-987 311,-987 317,-993 317,-999 317,-999 317,-1042 317,-1042 317,-1048 311,-1054 305,-1054"/>
+<text text-anchor="middle" x="221" y="-1034" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#172554">虚拟地址 VA</text>
+<text text-anchor="middle" x="221" y="-1017" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#172554">0x3058</text>
+<text text-anchor="middle" x="221" y="-1000" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#172554">Sv39 使用 39 位地址信息</text>
+</g>
+<!-- B -->
+<g id="node2" class="node">
+<title>B</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M190.5,-956C190.5,-956 93.5,-956 93.5,-956 87.5,-956 81.5,-950 81.5,-944 81.5,-944 81.5,-918 81.5,-918 81.5,-912 87.5,-906 93.5,-906 93.5,-906 190.5,-906 190.5,-906 196.5,-906 202.5,-912 202.5,-918 202.5,-918 202.5,-944 202.5,-944 202.5,-950 196.5,-956 190.5,-956"/>
+<text text-anchor="middle" x="142" y="-936" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">虚拟页号 VPN</text>
+<text text-anchor="middle" x="142" y="-919" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">高 27 位</text>
+</g>
+<!-- A&#45;&gt;B -->
+<g id="edge1" class="edge">
+<title>A&#45;&gt;B</title>
+<path fill="none" stroke="#726699" d="M191.58,-986.92C184.1,-978.63 176.1,-969.76 168.75,-961.63"/>
+<polygon fill="#726699" stroke="#726699" points="170.48,-959.79 163.79,-956.13 166.74,-963.16 170.48,-959.79"/>
+</g>
+<!-- C -->
+<g id="node3" class="node">
+<title>C</title>
+<path fill="#fce7f3" stroke="#db2777" d="M371.5,-956C371.5,-956 246.5,-956 246.5,-956 240.5,-956 234.5,-950 234.5,-944 234.5,-944 234.5,-918 234.5,-918 234.5,-912 240.5,-906 246.5,-906 246.5,-906 371.5,-906 371.5,-906 377.5,-906 383.5,-912 383.5,-918 383.5,-918 383.5,-944 383.5,-944 383.5,-950 377.5,-956 371.5,-956"/>
+<text text-anchor="middle" x="309" y="-936" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#831843">页内偏移量 Offset</text>
+<text text-anchor="middle" x="309" y="-919" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#831843">低 12 位 = 0x58</text>
+</g>
+<!-- A&#45;&gt;C -->
+<g id="edge2" class="edge">
+<title>A&#45;&gt;C</title>
+<path fill="none" stroke="#726699" d="M253.77,-986.92C262.11,-978.63 271.02,-969.76 279.2,-961.63"/>
+<polygon fill="#726699" stroke="#726699" points="281.4,-962.99 284.73,-956.13 277.85,-959.42 281.4,-962.99"/>
+</g>
+<!-- D -->
+<g id="node4" class="node">
+<title>D</title>
+<path fill="#dbeafe" stroke="#2563eb" d="M160.5,-875C160.5,-875 27.5,-875 27.5,-875 21.5,-875 15.5,-869 15.5,-863 15.5,-863 15.5,-820 15.5,-820 15.5,-814 21.5,-808 27.5,-808 27.5,-808 160.5,-808 160.5,-808 166.5,-808 172.5,-814 172.5,-820 172.5,-820 172.5,-863 172.5,-863 172.5,-869 166.5,-875 160.5,-875"/>
+<text text-anchor="middle" x="94" y="-855" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#172554">虚拟页面</text>
+<text text-anchor="middle" x="94" y="-838" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#172554">0x3000 ~ 0x3FFF</text>
+<text text-anchor="middle" x="94" y="-821" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#172554">4 KiB 虚拟地址空间</text>
+</g>
+<!-- B&#45;&gt;D -->
+<g id="edge3" class="edge">
+<title>B&#45;&gt;D</title>
+<path fill="none" stroke="#726699" d="M128.63,-905.63C124.6,-898.28 120.07,-890.02 115.64,-881.95"/>
+<polygon fill="#726699" stroke="#726699" points="117.64,-880.35 111.96,-875.25 113.22,-882.77 117.64,-880.35"/>
+</g>
+<!-- L -->
+<g id="node12" class="node">
+<title>L</title>
+<path fill="#bbf7d0" stroke="#15803d" d="M290.5,-50C290.5,-50 195.5,-50 195.5,-50 189.5,-50 183.5,-44 183.5,-38 183.5,-38 183.5,-12 183.5,-12 183.5,-6 189.5,0 195.5,0 195.5,0 290.5,0 290.5,0 296.5,0 302.5,-6 302.5,-12 302.5,-12 302.5,-38 302.5,-38 302.5,-44 296.5,-50 290.5,-50"/>
+<text text-anchor="middle" x="243" y="-30" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#14532d">实际物理地址</text>
+<text text-anchor="middle" x="243" y="-13" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#14532d">0x81000058</text>
+</g>
+<!-- C&#45;&gt;L -->
+<g id="edge12" class="edge">
+<title>C&#45;&gt;L</title>
+<path fill="none" stroke="#726699" d="M310.7,-905.87C311.79,-888.31 313,-863.94 313,-842.5 313,-842.5 313,-842.5 313,-105 313,-85.43 300.81,-68.43 286.61,-55.27"/>
+<polygon fill="#726699" stroke="#726699" points="287.94,-53.09 280.87,-50.24 284.62,-56.88 287.94,-53.09"/>
+<text text-anchor="middle" x="364.5" y="-469.6" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="13.00" fill="#534979">加上原页内偏移量</text>
+</g>
+<!-- E -->
+<g id="node5" class="node">
+<title>E</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M140.5,-716C140.5,-716 39.5,-716 39.5,-716 33.5,-716 27.5,-710 27.5,-704 27.5,-704 27.5,-678 27.5,-678 27.5,-672 33.5,-666 39.5,-666 39.5,-666 140.5,-666 140.5,-666 146.5,-666 152.5,-672 152.5,-678 152.5,-678 152.5,-704 152.5,-704 152.5,-710 146.5,-716 140.5,-716"/>
+<text text-anchor="middle" x="90" y="-696" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">Level 2 根页表</text>
+<text text-anchor="middle" x="90" y="-679" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">VPN2 = 0</text>
+</g>
+<!-- D&#45;&gt;E -->
+<g id="edge4" class="edge">
+<title>D&#45;&gt;E</title>
+<path fill="none" stroke="#726699" d="M90.11,-807.83C89.65,-802.87 89.25,-797.8 89,-793 87.78,-769.71 88.1,-743.36 88.68,-723.41"/>
+<polygon fill="#726699" stroke="#726699" points="91.21,-723.38 88.92,-716.1 86.17,-723.21 91.21,-723.38"/>
+<text text-anchor="middle" x="191.5" y="-782.6" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="13.00" fill="#534979">通过三级页表查找</text>
+<text text-anchor="middle" x="191.5" y="-768.6" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="13.00" fill="#534979">一个已映射虚拟页对应一个末级 PTE</text>
+</g>
+<!-- F -->
+<g id="node6" class="node">
+<title>F</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M152,-635C152,-635 36,-635 36,-635 30,-635 24,-629 24,-623 24,-623 24,-597 24,-597 24,-591 30,-585 36,-585 36,-585 152,-585 152,-585 158,-585 164,-591 164,-597 164,-597 164,-623 164,-623 164,-629 158,-635 152,-635"/>
+<text text-anchor="middle" x="94" y="-615" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">Level 1 中间页表</text>
+<text text-anchor="middle" x="94" y="-598" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">VPN1 = 0</text>
+</g>
+<!-- E&#45;&gt;F -->
+<g id="edge5" class="edge">
+<title>E&#45;&gt;F</title>
+<path fill="none" stroke="#726699" d="M91.22,-665.87C91.59,-658.59 92,-650.48 92.39,-642.78"/>
+<polygon fill="#726699" stroke="#726699" points="94.92,-642.57 92.77,-635.26 89.89,-642.32 94.92,-642.57"/>
+</g>
+<!-- G -->
+<g id="node7" class="node">
+<title>G</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M152,-554C152,-554 36,-554 36,-554 30,-554 24,-548 24,-542 24,-542 24,-516 24,-516 24,-510 30,-504 36,-504 36,-504 152,-504 152,-504 158,-504 164,-510 164,-516 164,-516 164,-542 164,-542 164,-548 158,-554 152,-554"/>
+<text text-anchor="middle" x="94" y="-534" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">Level 0 末级页表</text>
+<text text-anchor="middle" x="94" y="-517" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">VPN0 = 3</text>
+</g>
+<!-- F&#45;&gt;G -->
+<g id="edge6" class="edge">
+<title>F&#45;&gt;G</title>
+<path fill="none" stroke="#726699" d="M94,-584.87C94,-577.59 94,-569.48 94,-561.78"/>
+<polygon fill="#726699" stroke="#726699" points="96.52,-561.46 94,-554.26 91.48,-561.46 96.52,-561.46"/>
+</g>
+<!-- H -->
+<g id="node8" class="node">
+<title>H</title>
+<path fill="#fef3c7" stroke="#d97706" d="M175.5,-451C175.5,-451 20.5,-451 20.5,-451 14.5,-451 8.5,-445 8.5,-439 8.5,-439 8.5,-396 8.5,-396 8.5,-390 14.5,-384 20.5,-384 20.5,-384 175.5,-384 175.5,-384 181.5,-384 187.5,-390 187.5,-396 187.5,-396 187.5,-439 187.5,-439 187.5,-445 181.5,-451 175.5,-451"/>
+<text text-anchor="middle" x="98" y="-431" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#78350f">pte = 0x82000018</text>
+<text text-anchor="middle" x="98" y="-414" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#78350f">指向末级页表项的指针</text>
+<text text-anchor="middle" x="98" y="-397" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#78350f">指针大小 8 Bytes</text>
+</g>
+<!-- G&#45;&gt;H -->
+<g id="edge7" class="edge">
+<title>G&#45;&gt;H</title>
+<path fill="none" stroke="#726699" d="M94.88,-503.97C95.36,-490.66 95.98,-473.77 96.54,-458.53"/>
+<polygon fill="#726699" stroke="#726699" points="99.06,-458.48 96.81,-451.2 94.02,-458.3 99.06,-458.48"/>
+</g>
+<!-- I -->
+<g id="node9" class="node">
+<title>I</title>
+<path fill="#fef3c7" stroke="#d97706" d="M189,-340C189,-340 41,-340 41,-340 35,-340 29,-334 29,-328 29,-328 29,-285 29,-285 29,-279 35,-273 41,-273 41,-273 189,-273 189,-273 195,-273 201,-279 201,-285 201,-285 201,-328 201,-328 201,-334 195,-340 189,-340"/>
+<text text-anchor="middle" x="115" y="-320" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#78350f">*pte = 0x20400113</text>
+<text text-anchor="middle" x="115" y="-303" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#78350f">物理页号 PPN + Flags</text>
+<text text-anchor="middle" x="115" y="-286" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#78350f">页表项大小 8 Bytes</text>
+</g>
+<!-- H&#45;&gt;I -->
+<g id="edge8" class="edge">
+<title>H&#45;&gt;I</title>
+<path fill="none" stroke="#726699" d="M103.1,-383.8C104.88,-372.37 106.9,-359.42 108.77,-347.47"/>
+<polygon fill="#726699" stroke="#726699" points="111.28,-347.68 109.9,-340.18 106.3,-346.91 111.28,-347.68"/>
+<text text-anchor="middle" x="127.5" y="-358.6" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="13.00" fill="#534979">解引用</text>
+</g>
+<!-- J -->
+<g id="node10" class="node">
+<title>J</title>
+<path fill="#dcfce7" stroke="#16a34a" d="M236,-229C236,-229 54,-229 54,-229 48,-229 42,-223 42,-217 42,-217 42,-174 42,-174 42,-168 48,-162 54,-162 54,-162 236,-162 236,-162 242,-162 248,-168 248,-174 248,-174 248,-217 248,-217 248,-223 242,-229 236,-229"/>
+<text text-anchor="middle" x="145" y="-209" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#14532d">物理页面</text>
+<text text-anchor="middle" x="145" y="-192" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#14532d">0x81000000 ~ 0x81000FFF</text>
+<text text-anchor="middle" x="145" y="-175" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#14532d">4 KiB 物理内存</text>
+</g>
+<!-- I&#45;&gt;J -->
+<g id="edge9" class="edge">
+<title>I&#45;&gt;J</title>
+<path fill="none" stroke="#726699" d="M112.34,-272.78C112.43,-263.34 113.35,-253.13 116,-244 116.77,-241.34 117.73,-238.68 118.84,-236.05"/>
+<polygon fill="#726699" stroke="#726699" points="121.28,-236.78 122.04,-229.19 116.71,-234.65 121.28,-236.78"/>
+<text text-anchor="middle" x="205" y="-247.6" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="13.00" fill="#534979">PTE2PA 提取物理页面起始地址</text>
+</g>
+<!-- K -->
+<g id="node11" class="node">
+<title>K</title>
+<path fill="#dcfce7" stroke="#16a34a" d="M246,-131C246,-131 100,-131 100,-131 94,-131 88,-125 88,-119 88,-119 88,-93 88,-93 88,-87 94,-81 100,-81 100,-81 246,-81 246,-81 252,-81 258,-87 258,-93 258,-93 258,-119 258,-119 258,-125 252,-131 246,-131"/>
+<text text-anchor="middle" x="173" y="-111" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#14532d">物理页面起始地址 PA</text>
+<text text-anchor="middle" x="173" y="-94" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#14532d">0x81000000</text>
+</g>
+<!-- J&#45;&gt;K -->
+<g id="edge10" class="edge">
+<title>J&#45;&gt;K</title>
+<path fill="none" stroke="#726699" d="M155.43,-161.92C157.93,-154.11 160.59,-145.78 163.07,-138.04"/>
+<polygon fill="#726699" stroke="#726699" points="165.48,-138.76 165.28,-131.13 160.68,-137.22 165.48,-138.76"/>
+</g>
+<!-- K&#45;&gt;L -->
+<g id="edge11" class="edge">
+<title>K&#45;&gt;L</title>
+<path fill="none" stroke="#726699" d="M194.38,-80.87C201.37,-72.98 209.22,-64.12 216.54,-55.86"/>
+<polygon fill="#726699" stroke="#726699" points="218.62,-57.32 221.51,-50.26 214.85,-53.97 218.62,-57.32"/>
+</g>
+</g>
+</svg>

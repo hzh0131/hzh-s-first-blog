@@ -1,0 +1,65 @@
+<svg width="339pt" height="311pt"
+ viewBox="0.00 0.00 338.56 310.56" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 293.28)">
+<title>虚拟地址到物理数据页</title>
+<polygon fill="#fafaff" stroke="transparent" points="-17.28,17.28 -17.28,-293.28 321.28,-293.28 321.28,17.28 -17.28,17.28"/>
+<!-- USERVA -->
+<g id="node1" class="node">
+<title>USERVA</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M125,-276C125,-276 12,-276 12,-276 6,-276 0,-270 0,-264 0,-264 0,-252 0,-252 0,-246 6,-240 12,-240 12,-240 125,-240 125,-240 131,-240 137,-246 137,-252 137,-252 137,-264 137,-264 137,-270 131,-276 125,-276"/>
+<text text-anchor="middle" x="68.5" y="-254.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">用户虚拟地址 va</text>
+</g>
+<!-- PTE -->
+<g id="node2" class="node">
+<title>PTE</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M124.5,-196C124.5,-196 12.5,-196 12.5,-196 6.5,-196 0.5,-190 0.5,-184 0.5,-184 0.5,-172 0.5,-172 0.5,-166 6.5,-160 12.5,-160 12.5,-160 124.5,-160 124.5,-160 130.5,-160 136.5,-166 136.5,-172 136.5,-172 136.5,-184 136.5,-184 136.5,-190 130.5,-196 124.5,-196"/>
+<text text-anchor="middle" x="68.5" y="-174.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">末级页表项 *pte</text>
+</g>
+<!-- USERVA&#45;&gt;PTE -->
+<g id="edge1" class="edge">
+<title>USERVA&#45;&gt;PTE</title>
+<path fill="none" stroke="#726699" d="M68.5,-239.69C68.5,-229.09 68.5,-215.35 68.5,-203.62"/>
+<polygon fill="#726699" stroke="#726699" points="71.02,-203.46 68.5,-196.26 65.98,-203.46 71.02,-203.46"/>
+<text text-anchor="middle" x="107" y="-214.6" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="13.00" fill="#534979">用户页表映射</text>
+</g>
+<!-- PAGE -->
+<g id="node3" class="node">
+<title>PAGE</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M200.5,-116C200.5,-116 100.5,-116 100.5,-116 94.5,-116 88.5,-110 88.5,-104 88.5,-104 88.5,-92 88.5,-92 88.5,-86 94.5,-80 100.5,-80 100.5,-80 200.5,-80 200.5,-80 206.5,-80 212.5,-86 212.5,-92 212.5,-92 212.5,-104 212.5,-104 212.5,-110 206.5,-116 200.5,-116"/>
+<text text-anchor="middle" x="150.5" y="-94.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">物理数据页 pa</text>
+</g>
+<!-- PTE&#45;&gt;PAGE -->
+<g id="edge2" class="edge">
+<title>PTE&#45;&gt;PAGE</title>
+<path fill="none" stroke="#726699" d="M76.77,-159.9C81.85,-150.6 89.01,-139.33 97.5,-131 101.49,-127.08 106.05,-123.44 110.78,-120.11"/>
+<polygon fill="#726699" stroke="#726699" points="112.24,-122.17 116.84,-116.08 109.45,-117.98 112.24,-122.17"/>
+<text text-anchor="middle" x="150" y="-134.6" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="13.00" fill="#534979">PTE2PA 提取 PPN</text>
+</g>
+<!-- BYTE -->
+<g id="node4" class="node">
+<title>BYTE</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M220,-36C220,-36 81,-36 81,-36 75,-36 69,-30 69,-24 69,-24 69,-12 69,-12 69,-6 75,0 81,0 81,0 220,0 220,0 226,0 232,-6 232,-12 232,-12 232,-24 232,-24 232,-30 226,-36 220,-36"/>
+<text text-anchor="middle" x="150.5" y="-14.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">物理地址 pa + offset</text>
+</g>
+<!-- PAGE&#45;&gt;BYTE -->
+<g id="edge3" class="edge">
+<title>PAGE&#45;&gt;BYTE</title>
+<path fill="none" stroke="#726699" d="M150.5,-79.69C150.5,-69.09 150.5,-55.35 150.5,-43.62"/>
+<polygon fill="#726699" stroke="#726699" points="153.02,-43.46 150.5,-36.26 147.98,-43.46 153.02,-43.46"/>
+<text text-anchor="middle" x="183" y="-54.6" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="13.00" fill="#534979">加上 Offset</text>
+</g>
+<!-- KVA -->
+<g id="node5" class="node">
+<title>KVA</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M292,-196C292,-196 173,-196 173,-196 167,-196 161,-190 161,-184 161,-184 161,-172 161,-172 161,-166 167,-160 173,-160 173,-160 292,-160 292,-160 298,-160 304,-166 304,-172 304,-172 304,-184 304,-184 304,-190 298,-196 292,-196"/>
+<text text-anchor="middle" x="232.5" y="-174.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">内核虚拟地址 ptr</text>
+</g>
+<!-- KVA&#45;&gt;PAGE -->
+<g id="edge4" class="edge">
+<title>KVA&#45;&gt;PAGE</title>
+<path fill="none" stroke="#726699" d="M224.65,-159.87C219.79,-150.55 212.88,-139.28 204.5,-131 200.52,-127.07 195.97,-123.43 191.23,-120.12"/>
+<polygon fill="#726699" stroke="#726699" points="192.55,-117.97 185.16,-116.11 189.78,-122.18 192.55,-117.97"/>
+<text text-anchor="middle" x="254" y="-134.6" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="13.00" fill="#534979">直接映射访问</text>
+</g>
+</g>
+</svg>

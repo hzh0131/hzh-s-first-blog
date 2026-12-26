@@ -1,0 +1,163 @@
+<svg width="365pt" height="863pt"
+ viewBox="0.00 0.00 364.56 862.56" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 845.28)">
+<title>系统调用与中断开关</title>
+<polygon fill="#fafaff" stroke="transparent" points="-17.28,17.28 -17.28,-845.28 347.28,-845.28 347.28,17.28 -17.28,17.28"/>
+<!-- A -->
+<g id="node1" class="node">
+<title>A</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M274,-828C274,-828 194,-828 194,-828 188,-828 182,-822 182,-816 182,-816 182,-804 182,-804 182,-798 188,-792 194,-792 194,-792 274,-792 274,-792 280,-792 286,-798 286,-804 286,-804 286,-816 286,-816 286,-822 280,-828 274,-828"/>
+<text text-anchor="middle" x="234" y="-806.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">用户态执行</text>
+</g>
+<!-- B -->
+<g id="node2" class="node">
+<title>B</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M276,-762C276,-762 12,-762 12,-762 6,-762 0,-756 0,-750 0,-750 0,-738 0,-738 0,-732 6,-726 12,-726 12,-726 276,-726 276,-726 282,-726 288,-732 288,-738 288,-738 288,-750 288,-750 288,-756 282,-762 276,-762"/>
+<text text-anchor="middle" x="144" y="-740.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">发生 Trap，硬件自动关闭 S&#45;mode 中断</text>
+</g>
+<!-- A&#45;&gt;B -->
+<g id="edge1" class="edge">
+<title>A&#45;&gt;B</title>
+<path fill="none" stroke="#726699" d="M209.88,-791.85C198.89,-784.03 185.75,-774.69 174.11,-766.41"/>
+<polygon fill="#726699" stroke="#726699" points="175.51,-764.32 168.18,-762.2 172.59,-768.42 175.51,-764.32"/>
+</g>
+<!-- C -->
+<g id="node3" class="node">
+<title>C</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M174,-696C174,-696 116,-696 116,-696 110,-696 104,-690 104,-684 104,-684 104,-672 104,-672 104,-666 110,-660 116,-660 116,-660 174,-660 174,-660 180,-660 186,-666 186,-672 186,-672 186,-684 186,-684 186,-690 180,-696 174,-696"/>
+<text text-anchor="middle" x="145" y="-674.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">uservec</text>
+</g>
+<!-- B&#45;&gt;C -->
+<g id="edge2" class="edge">
+<title>B&#45;&gt;C</title>
+<path fill="none" stroke="#726699" d="M144.27,-725.85C144.38,-718.96 144.5,-710.9 144.62,-703.42"/>
+<polygon fill="#726699" stroke="#726699" points="147.14,-703.44 144.73,-696.2 142.1,-703.36 147.14,-703.44"/>
+</g>
+<!-- D -->
+<g id="node4" class="node">
+<title>D</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M178.5,-630C178.5,-630 115.5,-630 115.5,-630 109.5,-630 103.5,-624 103.5,-618 103.5,-618 103.5,-606 103.5,-606 103.5,-600 109.5,-594 115.5,-594 115.5,-594 178.5,-594 178.5,-594 184.5,-594 190.5,-600 190.5,-606 190.5,-606 190.5,-618 190.5,-618 190.5,-624 184.5,-630 178.5,-630"/>
+<text text-anchor="middle" x="147" y="-608.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">usertrap</text>
+</g>
+<!-- C&#45;&gt;D -->
+<g id="edge3" class="edge">
+<title>C&#45;&gt;D</title>
+<path fill="none" stroke="#726699" d="M145.54,-659.85C145.75,-652.96 146,-644.9 146.24,-637.42"/>
+<polygon fill="#726699" stroke="#726699" points="148.76,-637.47 146.46,-630.2 143.72,-637.32 148.76,-637.47"/>
+</g>
+<!-- E -->
+<g id="node5" class="node">
+<title>E</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M224,-564C224,-564 80,-564 80,-564 74,-564 68,-558 68,-552 68,-552 68,-540 68,-540 68,-534 74,-528 80,-528 80,-528 224,-528 224,-528 230,-528 236,-534 236,-540 236,-540 236,-552 236,-552 236,-558 230,-564 224,-564"/>
+<text text-anchor="middle" x="152" y="-542.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">stvec 指向 kernelvec</text>
+</g>
+<!-- D&#45;&gt;E -->
+<g id="edge4" class="edge">
+<title>D&#45;&gt;E</title>
+<path fill="none" stroke="#726699" d="M148.34,-593.85C148.88,-586.96 149.51,-578.9 150.09,-571.42"/>
+<polygon fill="#726699" stroke="#726699" points="152.61,-571.57 150.66,-564.2 147.58,-571.18 152.61,-571.57"/>
+</g>
+<!-- F -->
+<g id="node6" class="node">
+<title>F</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M238.5,-498C238.5,-498 83.5,-498 83.5,-498 77.5,-498 71.5,-492 71.5,-486 71.5,-486 71.5,-474 71.5,-474 71.5,-468 77.5,-462 83.5,-462 83.5,-462 238.5,-462 238.5,-462 244.5,-462 250.5,-468 250.5,-474 250.5,-474 250.5,-486 250.5,-486 250.5,-492 244.5,-498 238.5,-498"/>
+<text text-anchor="middle" x="161" y="-476.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">保存必要的寄存器信息</text>
+</g>
+<!-- E&#45;&gt;F -->
+<g id="edge5" class="edge">
+<title>E&#45;&gt;F</title>
+<path fill="none" stroke="#726699" d="M154.41,-527.85C155.38,-520.96 156.51,-512.9 157.57,-505.42"/>
+<polygon fill="#726699" stroke="#726699" points="160.07,-505.68 158.58,-498.2 155.08,-504.98 160.07,-505.68"/>
+</g>
+<!-- G -->
+<g id="node7" class="node">
+<title>G</title>
+<path fill="#d1fae5" stroke="#059669" d="M239.5,-432C239.5,-432 120.5,-432 120.5,-432 114.5,-432 108.5,-426 108.5,-420 108.5,-420 108.5,-408 108.5,-408 108.5,-402 114.5,-396 120.5,-396 120.5,-396 239.5,-396 239.5,-396 245.5,-396 251.5,-402 251.5,-408 251.5,-408 251.5,-420 251.5,-420 251.5,-426 245.5,-432 239.5,-432"/>
+<text text-anchor="middle" x="180" y="-410.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#065f46">intr_on 开启中断</text>
+</g>
+<!-- F&#45;&gt;G -->
+<g id="edge6" class="edge">
+<title>F&#45;&gt;G</title>
+<path fill="none" stroke="#726699" d="M166.09,-461.85C168.14,-454.96 170.53,-446.9 172.75,-439.42"/>
+<polygon fill="#726699" stroke="#726699" points="175.26,-439.82 174.89,-432.2 170.43,-438.38 175.26,-439.82"/>
+</g>
+<!-- H -->
+<g id="node8" class="node">
+<title>H</title>
+<path fill="#d1fae5" stroke="#059669" d="M275,-366C275,-366 87,-366 87,-366 81,-366 75,-360 75,-354 75,-354 75,-342 75,-342 75,-336 81,-330 87,-330 87,-330 275,-330 275,-330 281,-330 287,-336 287,-342 287,-342 287,-354 287,-354 287,-360 281,-366 275,-366"/>
+<text text-anchor="middle" x="181" y="-344.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#065f46">执行 syscall，允许嵌套中断</text>
+</g>
+<!-- G&#45;&gt;H -->
+<g id="edge7" class="edge">
+<title>G&#45;&gt;H</title>
+<path fill="none" stroke="#726699" d="M180.27,-395.85C180.38,-388.96 180.5,-380.9 180.62,-373.42"/>
+<polygon fill="#726699" stroke="#726699" points="183.14,-373.44 180.73,-366.2 178.1,-373.36 183.14,-373.44"/>
+</g>
+<!-- I -->
+<g id="node9" class="node">
+<title>I</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M225.5,-300C225.5,-300 142.5,-300 142.5,-300 136.5,-300 130.5,-294 130.5,-288 130.5,-288 130.5,-276 130.5,-276 130.5,-270 136.5,-264 142.5,-264 142.5,-264 225.5,-264 225.5,-264 231.5,-264 237.5,-270 237.5,-276 237.5,-276 237.5,-288 237.5,-288 237.5,-294 231.5,-300 225.5,-300"/>
+<text text-anchor="middle" x="184" y="-278.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">usertrapret</text>
+</g>
+<!-- H&#45;&gt;I -->
+<g id="edge8" class="edge">
+<title>H&#45;&gt;I</title>
+<path fill="none" stroke="#726699" d="M181.8,-329.85C182.13,-322.96 182.5,-314.9 182.86,-307.42"/>
+<polygon fill="#726699" stroke="#726699" points="185.37,-307.51 183.19,-300.2 180.34,-307.27 185.37,-307.51"/>
+</g>
+<!-- J -->
+<g id="node10" class="node">
+<title>J</title>
+<path fill="#fee2e2" stroke="#dc2626" d="M250,-234C250,-234 130,-234 130,-234 124,-234 118,-228 118,-222 118,-222 118,-210 118,-210 118,-204 124,-198 130,-198 130,-198 250,-198 250,-198 256,-198 262,-204 262,-210 262,-210 262,-222 262,-222 262,-228 256,-234 250,-234"/>
+<text text-anchor="middle" x="190" y="-212.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#991b1b">intr_off 关闭中断</text>
+</g>
+<!-- I&#45;&gt;J -->
+<g id="edge9" class="edge">
+<title>I&#45;&gt;J</title>
+<path fill="none" stroke="#726699" d="M185.61,-263.85C186.25,-256.96 187.01,-248.9 187.71,-241.42"/>
+<polygon fill="#726699" stroke="#726699" points="190.22,-241.6 188.39,-234.2 185.21,-241.13 190.22,-241.6"/>
+</g>
+<!-- K -->
+<g id="node11" class="node">
+<title>K</title>
+<path fill="#fee2e2" stroke="#dc2626" d="M267,-168C267,-168 137,-168 137,-168 131,-168 125,-162 125,-156 125,-156 125,-144 125,-144 125,-138 131,-132 137,-132 137,-132 267,-132 267,-132 273,-132 279,-138 279,-144 279,-144 279,-156 279,-156 279,-162 273,-168 267,-168"/>
+<text text-anchor="middle" x="202" y="-146.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#991b1b">stvec 指向 uservec</text>
+</g>
+<!-- J&#45;&gt;K -->
+<g id="edge10" class="edge">
+<title>J&#45;&gt;K</title>
+<path fill="none" stroke="#726699" d="M193.22,-197.85C194.51,-190.96 196.02,-182.9 197.42,-175.42"/>
+<polygon fill="#726699" stroke="#726699" points="199.93,-175.74 198.78,-168.2 194.97,-174.81 199.93,-175.74"/>
+</g>
+<!-- L -->
+<g id="node12" class="node">
+<title>L</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M274,-102C274,-102 134,-102 134,-102 128,-102 122,-96 122,-90 122,-90 122,-78 122,-78 122,-72 128,-66 134,-66 134,-66 274,-66 274,-66 280,-66 286,-72 286,-78 286,-78 286,-90 286,-90 286,-96 280,-102 274,-102"/>
+<text text-anchor="middle" x="204" y="-80.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">恢复用户态执行环境</text>
+</g>
+<!-- K&#45;&gt;L -->
+<g id="edge11" class="edge">
+<title>K&#45;&gt;L</title>
+<path fill="none" stroke="#726699" d="M202.54,-131.85C202.75,-124.96 203,-116.9 203.24,-109.42"/>
+<polygon fill="#726699" stroke="#726699" points="205.76,-109.47 203.46,-102.2 200.72,-109.32 205.76,-109.47"/>
+</g>
+<!-- M -->
+<g id="node13" class="node">
+<title>M</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M318,-36C318,-36 208,-36 208,-36 202,-36 196,-30 196,-24 196,-24 196,-12 196,-12 196,-6 202,0 208,0 208,0 318,0 318,0 324,0 330,-6 330,-12 330,-12 330,-24 330,-24 330,-30 324,-36 318,-36"/>
+<text text-anchor="middle" x="263" y="-14.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">sret 返回用户态</text>
+</g>
+<!-- L&#45;&gt;M -->
+<g id="edge12" class="edge">
+<title>L&#45;&gt;M</title>
+<path fill="none" stroke="#726699" d="M219.81,-65.85C226.69,-58.39 234.84,-49.54 242.2,-41.56"/>
+<polygon fill="#726699" stroke="#726699" points="244.12,-43.2 247.15,-36.2 240.41,-39.78 244.12,-43.2"/>
+</g>
+<!-- M&#45;&gt;A -->
+<g id="edge13" class="edge">
+<title>M&#45;&gt;A</title>
+<path fill="none" stroke="#726699" d="M278.09,-36.39C284.88,-44.88 292.58,-55.52 298,-66 315.82,-100.46 325,-110.21 325,-149 325,-679 325,-679 325,-679 325,-717.53 322.46,-730.7 300,-762 292.8,-772.03 282.78,-780.71 272.72,-787.79"/>
+<polygon fill="#726699" stroke="#726699" points="271.04,-785.87 266.47,-791.98 273.85,-790.06 271.04,-785.87"/>
+</g>
+</g>
+</svg>

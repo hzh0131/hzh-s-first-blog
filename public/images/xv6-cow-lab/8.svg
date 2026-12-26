@@ -1,0 +1,120 @@
+<svg width="476pt" height="495pt"
+ viewBox="0.00 0.00 475.56 494.56" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 477.28)">
+<title>内核直接映射与用户页表</title>
+<polygon fill="#fafaff" stroke="transparent" points="-17.28,17.28 -17.28,-477.28 458.28,-477.28 458.28,17.28 -17.28,17.28"/>
+<g id="clust1" class="cluster">
+<title>cluster_USER</title>
+<path fill="#fafaff" stroke="#ccc5eb" d="M35,-345C35,-345 162,-345 162,-345 168,-345 174,-351 174,-357 174,-357 174,-440 174,-440 174,-446 168,-452 162,-452 162,-452 35,-452 35,-452 29,-452 23,-446 23,-440 23,-440 23,-357 23,-357 23,-351 29,-345 35,-345"/>
+<text text-anchor="middle" x="98.5" y="-436" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#413578">用户虚拟地址空间</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_KERNEL</title>
+<path fill="#fafaff" stroke="#ccc5eb" d="M20,-8C20,-8 177,-8 177,-8 183,-8 189,-14 189,-20 189,-20 189,-325 189,-325 189,-331 183,-337 177,-337 177,-337 20,-337 20,-337 14,-337 8,-331 8,-325 8,-325 8,-20 8,-20 8,-14 14,-8 20,-8"/>
+<text text-anchor="middle" x="98.5" y="-321" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#413578">内核虚拟地址空间</text>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_PHYS</title>
+<path fill="#fafaff" stroke="#ccc5eb" d="M294,-8C294,-8 421,-8 421,-8 427,-8 433,-14 433,-20 433,-20 433,-325 433,-325 433,-331 427,-337 421,-337 421,-337 294,-337 294,-337 288,-337 282,-331 282,-325 282,-325 282,-20 282,-20 282,-14 288,-8 294,-8"/>
+<text text-anchor="middle" x="357.5" y="-321" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#413578">物理内存</text>
+</g>
+<!-- UVA -->
+<g id="node1" class="node">
+<title>UVA</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M146,-411C146,-411 51,-411 51,-411 45,-411 39,-405 39,-399 39,-399 39,-373 39,-373 39,-367 45,-361 51,-361 51,-361 146,-361 146,-361 152,-361 158,-367 158,-373 158,-373 158,-399 158,-399 158,-405 152,-411 146,-411"/>
+<text text-anchor="middle" x="98.5" y="-391" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">用户虚拟页面</text>
+<text text-anchor="middle" x="98.5" y="-374" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">0x3000</text>
+</g>
+<!-- PDATA -->
+<g id="node6" class="node">
+<title>PDATA</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M400.5,-296C400.5,-296 314.5,-296 314.5,-296 308.5,-296 302.5,-290 302.5,-284 302.5,-284 302.5,-258 302.5,-258 302.5,-252 308.5,-246 314.5,-246 314.5,-246 400.5,-246 400.5,-246 406.5,-246 412.5,-252 412.5,-258 412.5,-258 412.5,-284 412.5,-284 412.5,-290 406.5,-296 400.5,-296"/>
+<text text-anchor="middle" x="357.5" y="-276" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">0x81000000</text>
+<text text-anchor="middle" x="357.5" y="-259" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">用户数据页</text>
+</g>
+<!-- UVA&#45;&gt;PDATA -->
+<g id="edge1" class="edge">
+<title>UVA&#45;&gt;PDATA</title>
+<path fill="none" stroke="#726699" d="M155.58,-360.9C196.94,-342.4 253.16,-317.24 295.61,-298.25"/>
+<polygon fill="#726699" stroke="#726699" points="296.76,-300.49 302.3,-295.25 294.7,-295.89 296.76,-300.49"/>
+<text text-anchor="middle" x="235.5" y="-345.6" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="13.00" fill="#534979">用户页表映射</text>
+</g>
+<!-- KDATA -->
+<g id="node2" class="node">
+<title>KDATA</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M153.5,-296C153.5,-296 43.5,-296 43.5,-296 37.5,-296 31.5,-290 31.5,-284 31.5,-284 31.5,-258 31.5,-258 31.5,-252 37.5,-246 43.5,-246 43.5,-246 153.5,-246 153.5,-246 159.5,-246 165.5,-252 165.5,-258 165.5,-258 165.5,-284 165.5,-284 165.5,-290 159.5,-296 153.5,-296"/>
+<text text-anchor="middle" x="98.5" y="-276" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">0x81000000</text>
+<text text-anchor="middle" x="98.5" y="-259" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">用户数据页映射</text>
+</g>
+<!-- KDATA&#45;&gt;PDATA -->
+<g id="edge2" class="edge">
+<title>KDATA&#45;&gt;PDATA</title>
+<path fill="none" stroke="#726699" d="M165.68,-271C205.42,-271 255.65,-271 294.6,-271"/>
+<polygon fill="#726699" stroke="#726699" points="295.03,-273.52 302.23,-271 295.03,-268.48 295.03,-273.52"/>
+<text text-anchor="middle" x="235.5" y="-274.6" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="13.00" fill="#534979">直接映射</text>
+</g>
+<!-- KU0 -->
+<g id="node3" class="node">
+<title>KU0</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M161,-222C161,-222 36,-222 36,-222 30,-222 24,-216 24,-210 24,-210 24,-184 24,-184 24,-178 30,-172 36,-172 36,-172 161,-172 161,-172 167,-172 173,-178 173,-184 173,-184 173,-210 173,-210 173,-216 167,-222 161,-222"/>
+<text text-anchor="middle" x="98.5" y="-202" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">0x82000000</text>
+<text text-anchor="middle" x="98.5" y="-185" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">用户零级页表映射</text>
+</g>
+<!-- P0 -->
+<g id="node7" class="node">
+<title>P0</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M405,-222C405,-222 310,-222 310,-222 304,-222 298,-216 298,-210 298,-210 298,-184 298,-184 298,-178 304,-172 310,-172 310,-172 405,-172 405,-172 411,-172 417,-178 417,-184 417,-184 417,-210 417,-210 417,-216 411,-222 405,-222"/>
+<text text-anchor="middle" x="357.5" y="-202" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">0x82000000</text>
+<text text-anchor="middle" x="357.5" y="-185" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">用户零级页表</text>
+</g>
+<!-- KU0&#45;&gt;P0 -->
+<g id="edge3" class="edge">
+<title>KU0&#45;&gt;P0</title>
+<path fill="none" stroke="#726699" d="M173.15,-197C210.12,-197 254.55,-197 290.42,-197"/>
+<polygon fill="#726699" stroke="#726699" points="290.73,-199.52 297.93,-197 290.73,-194.48 290.73,-199.52"/>
+<text text-anchor="middle" x="235.5" y="-200.6" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="13.00" fill="#534979">直接映射</text>
+</g>
+<!-- KU1 -->
+<g id="node4" class="node">
+<title>KU1</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M161,-148C161,-148 36,-148 36,-148 30,-148 24,-142 24,-136 24,-136 24,-110 24,-110 24,-104 30,-98 36,-98 36,-98 161,-98 161,-98 167,-98 173,-104 173,-110 173,-110 173,-136 173,-136 173,-142 167,-148 161,-148"/>
+<text text-anchor="middle" x="98.5" y="-128" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">0x83000000</text>
+<text text-anchor="middle" x="98.5" y="-111" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">用户一级页表映射</text>
+</g>
+<!-- P1 -->
+<g id="node8" class="node">
+<title>P1</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M405,-148C405,-148 310,-148 310,-148 304,-148 298,-142 298,-136 298,-136 298,-110 298,-110 298,-104 304,-98 310,-98 310,-98 405,-98 405,-98 411,-98 417,-104 417,-110 417,-110 417,-136 417,-136 417,-142 411,-148 405,-148"/>
+<text text-anchor="middle" x="357.5" y="-128" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">0x83000000</text>
+<text text-anchor="middle" x="357.5" y="-111" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">用户一级页表</text>
+</g>
+<!-- KU1&#45;&gt;P1 -->
+<g id="edge4" class="edge">
+<title>KU1&#45;&gt;P1</title>
+<path fill="none" stroke="#726699" d="M173.15,-123C210.12,-123 254.55,-123 290.42,-123"/>
+<polygon fill="#726699" stroke="#726699" points="290.73,-125.52 297.93,-123 290.73,-120.48 290.73,-125.52"/>
+<text text-anchor="middle" x="235.5" y="-126.6" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="13.00" fill="#534979">直接映射</text>
+</g>
+<!-- KU2 -->
+<g id="node5" class="node">
+<title>KU2</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M153.5,-74C153.5,-74 43.5,-74 43.5,-74 37.5,-74 31.5,-68 31.5,-62 31.5,-62 31.5,-36 31.5,-36 31.5,-30 37.5,-24 43.5,-24 43.5,-24 153.5,-24 153.5,-24 159.5,-24 165.5,-30 165.5,-36 165.5,-36 165.5,-62 165.5,-62 165.5,-68 159.5,-74 153.5,-74"/>
+<text text-anchor="middle" x="98.5" y="-54" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">0x84000000</text>
+<text text-anchor="middle" x="98.5" y="-37" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">用户根页表映射</text>
+</g>
+<!-- P2 -->
+<g id="node9" class="node">
+<title>P2</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M400.5,-74C400.5,-74 314.5,-74 314.5,-74 308.5,-74 302.5,-68 302.5,-62 302.5,-62 302.5,-36 302.5,-36 302.5,-30 308.5,-24 314.5,-24 314.5,-24 400.5,-24 400.5,-24 406.5,-24 412.5,-30 412.5,-36 412.5,-36 412.5,-62 412.5,-62 412.5,-68 406.5,-74 400.5,-74"/>
+<text text-anchor="middle" x="357.5" y="-54" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">0x84000000</text>
+<text text-anchor="middle" x="357.5" y="-37" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">用户根页表</text>
+</g>
+<!-- KU2&#45;&gt;P2 -->
+<g id="edge5" class="edge">
+<title>KU2&#45;&gt;P2</title>
+<path fill="none" stroke="#726699" d="M165.68,-49C205.42,-49 255.65,-49 294.6,-49"/>
+<polygon fill="#726699" stroke="#726699" points="295.03,-51.52 302.23,-49 295.03,-46.48 295.03,-51.52"/>
+<text text-anchor="middle" x="235.5" y="-52.6" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="13.00" fill="#534979">直接映射</text>
+</g>
+</g>
+</svg>

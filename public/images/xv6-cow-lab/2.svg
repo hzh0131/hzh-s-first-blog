@@ -1,0 +1,225 @@
+<svg width="455pt" height="1127pt"
+ viewBox="0.00 0.00 455.06 1126.56" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 1109.28)">
+<title>原版 uvmcopy 复制流程</title>
+<polygon fill="#fafaff" stroke="transparent" points="-17.28,17.28 -17.28,-1109.28 437.78,-1109.28 437.78,17.28 -17.28,17.28"/>
+<!-- A -->
+<g id="node1" class="node">
+<title>A</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M266.5,-1092C266.5,-1092 165.5,-1092 165.5,-1092 159.5,-1092 153.5,-1086 153.5,-1080 153.5,-1080 153.5,-1068 153.5,-1068 153.5,-1062 159.5,-1056 165.5,-1056 165.5,-1056 266.5,-1056 266.5,-1056 272.5,-1056 278.5,-1062 278.5,-1068 278.5,-1068 278.5,-1080 278.5,-1080 278.5,-1086 272.5,-1092 266.5,-1092"/>
+<text text-anchor="middle" x="216" y="-1070.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">进入 uvmcopy</text>
+</g>
+<!-- B -->
+<g id="node2" class="node">
+<title>B</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M232,-1025C232,-1025 200,-1025 200,-1025 194,-1025 188,-1019 188,-1013 188,-1013 188,-1001 188,-1001 188,-995 194,-989 200,-989 200,-989 232,-989 232,-989 238,-989 244,-995 244,-1001 244,-1001 244,-1013 244,-1013 244,-1019 238,-1025 232,-1025"/>
+<text text-anchor="middle" x="216" y="-1003.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">i = 0</text>
+</g>
+<!-- A&#45;&gt;B -->
+<g id="edge1" class="edge">
+<title>A&#45;&gt;B</title>
+<path fill="none" stroke="#726699" d="M216,-1055.92C216,-1048.81 216,-1040.42 216,-1032.66"/>
+<polygon fill="#726699" stroke="#726699" points="218.52,-1032.39 216,-1025.19 213.48,-1032.39 218.52,-1032.39"/>
+</g>
+<!-- C -->
+<g id="node3" class="node">
+<title>C</title>
+<polygon fill="#fef3c7" stroke="#9484ce" points="216,-958 145,-925 216,-892 287,-925 216,-958"/>
+<text text-anchor="middle" x="216" y="-921.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">i &lt; sz ?</text>
+</g>
+<!-- B&#45;&gt;C -->
+<g id="edge2" class="edge">
+<title>B&#45;&gt;C</title>
+<path fill="none" stroke="#726699" d="M216,-988.64C216,-981.82 216,-973.68 216,-965.57"/>
+<polygon fill="#726699" stroke="#726699" points="218.52,-965.36 216,-958.16 213.48,-965.36 218.52,-965.36"/>
+</g>
+<!-- D -->
+<g id="node4" class="node">
+<title>D</title>
+<path fill="#dcfce7" stroke="#22c55e" d="M95,-848C95,-848 49,-848 49,-848 43,-848 37,-842 37,-836 37,-836 37,-824 37,-824 37,-818 43,-812 49,-812 49,-812 95,-812 95,-812 101,-812 107,-818 107,-824 107,-824 107,-836 107,-836 107,-842 101,-848 95,-848"/>
+<text text-anchor="middle" x="72" y="-826.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#14532d">返回 0</text>
+</g>
+<!-- C&#45;&gt;D -->
+<g id="edge3" class="edge">
+<title>C&#45;&gt;D</title>
+<path fill="none" stroke="#726699" d="M186.86,-905.18C163.07,-889.82 129.47,-868.11 104.75,-852.15"/>
+<polygon fill="#726699" stroke="#726699" points="106.08,-850.01 98.67,-848.22 103.35,-854.25 106.08,-850.01"/>
+<text text-anchor="middle" x="146.5" y="-866.6" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="13.00" fill="#534979">否</text>
+</g>
+<!-- E -->
+<g id="node5" class="node">
+<title>E</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M289,-848C289,-848 143,-848 143,-848 137,-848 131,-842 131,-836 131,-836 131,-824 131,-824 131,-818 137,-812 143,-812 143,-812 289,-812 289,-812 295,-812 301,-818 301,-824 301,-824 301,-836 301,-836 301,-842 295,-848 289,-848"/>
+<text text-anchor="middle" x="216" y="-826.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">walk 查找父进程 PTE</text>
+</g>
+<!-- C&#45;&gt;E -->
+<g id="edge4" class="edge">
+<title>C&#45;&gt;E</title>
+<path fill="none" stroke="#726699" d="M216,-891.99C216,-880.04 216,-866.67 216,-855.5"/>
+<polygon fill="#726699" stroke="#726699" points="218.52,-855.36 216,-848.16 213.48,-855.36 218.52,-855.36"/>
+<text text-anchor="middle" x="222.5" y="-866.6" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="13.00" fill="#534979">是</text>
+</g>
+<!-- F -->
+<g id="node6" class="node">
+<title>F</title>
+<polygon fill="#fef3c7" stroke="#9484ce" points="184,-781 35,-748 184,-715 333,-748 184,-781"/>
+<text text-anchor="middle" x="184" y="-744.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">PTE 存在且有效？</text>
+</g>
+<!-- E&#45;&gt;F -->
+<g id="edge5" class="edge">
+<title>E&#45;&gt;F</title>
+<path fill="none" stroke="#726699" d="M209.06,-811.64C205.98,-803.95 202.24,-794.6 198.59,-785.49"/>
+<polygon fill="#726699" stroke="#726699" points="200.85,-784.35 195.84,-778.6 196.17,-786.22 200.85,-784.35"/>
+</g>
+<!-- G -->
+<g id="node7" class="node">
+<title>G</title>
+<path fill="#fee2e2" stroke="#ef4444" d="M60.5,-671C60.5,-671 17.5,-671 17.5,-671 11.5,-671 5.5,-665 5.5,-659 5.5,-659 5.5,-647 5.5,-647 5.5,-641 11.5,-635 17.5,-635 17.5,-635 60.5,-635 60.5,-635 66.5,-635 72.5,-641 72.5,-647 72.5,-647 72.5,-659 72.5,-659 72.5,-665 66.5,-671 60.5,-671"/>
+<text text-anchor="middle" x="39" y="-649.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#991b1b">panic</text>
+</g>
+<!-- F&#45;&gt;G -->
+<g id="edge6" class="edge">
+<title>F&#45;&gt;G</title>
+<path fill="none" stroke="#726699" d="M146.66,-723.05C123.5,-708.19 94.01,-689.29 71.76,-675.01"/>
+<polygon fill="#726699" stroke="#726699" points="73.11,-672.88 65.69,-671.12 70.39,-677.13 73.11,-672.88"/>
+<text text-anchor="middle" x="114.5" y="-689.6" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="13.00" fill="#534979">否</text>
+</g>
+<!-- H -->
+<g id="node8" class="node">
+<title>H</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M277,-671C277,-671 109,-671 109,-671 103,-671 97,-665 97,-659 97,-659 97,-647 97,-647 97,-641 103,-635 109,-635 109,-635 277,-635 277,-635 283,-635 289,-641 289,-647 289,-647 289,-659 289,-659 289,-665 283,-671 277,-671"/>
+<text text-anchor="middle" x="193" y="-649.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">提取物理地址 pa 和 flags</text>
+</g>
+<!-- F&#45;&gt;H -->
+<g id="edge7" class="edge">
+<title>F&#45;&gt;H</title>
+<path fill="none" stroke="#726699" d="M187.05,-715.51C188.22,-703.44 189.53,-689.85 190.63,-678.53"/>
+<polygon fill="#726699" stroke="#726699" points="193.16,-678.5 191.35,-671.09 188.14,-678.02 193.16,-678.5"/>
+<text text-anchor="middle" x="196.5" y="-689.6" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="13.00" fill="#534979">是</text>
+</g>
+<!-- I -->
+<g id="node9" class="node">
+<title>I</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M263,-604C263,-604 123,-604 123,-604 117,-604 111,-598 111,-592 111,-592 111,-580 111,-580 111,-574 117,-568 123,-568 123,-568 263,-568 263,-568 269,-568 275,-574 275,-580 275,-580 275,-592 275,-592 275,-598 269,-604 263,-604"/>
+<text text-anchor="middle" x="193" y="-582.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">kalloc 分配物理页面</text>
+</g>
+<!-- H&#45;&gt;I -->
+<g id="edge8" class="edge">
+<title>H&#45;&gt;I</title>
+<path fill="none" stroke="#726699" d="M193,-634.92C193,-627.81 193,-619.42 193,-611.66"/>
+<polygon fill="#726699" stroke="#726699" points="195.52,-611.39 193,-604.19 190.48,-611.39 195.52,-611.39"/>
+</g>
+<!-- J -->
+<g id="node10" class="node">
+<title>J</title>
+<polygon fill="#fef3c7" stroke="#9484ce" points="193,-537 89,-504 193,-471 297,-504 193,-537"/>
+<text text-anchor="middle" x="193" y="-500.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">分配成功？</text>
+</g>
+<!-- I&#45;&gt;J -->
+<g id="edge9" class="edge">
+<title>I&#45;&gt;J</title>
+<path fill="none" stroke="#726699" d="M193,-567.64C193,-560.82 193,-552.68 193,-544.57"/>
+<polygon fill="#726699" stroke="#726699" points="195.52,-544.36 193,-537.16 190.48,-544.36 195.52,-544.36"/>
+</g>
+<!-- K -->
+<g id="node11" class="node">
+<title>K</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M190,-103C190,-103 12,-103 12,-103 6,-103 0,-97 0,-91 0,-91 0,-79 0,-79 0,-73 6,-67 12,-67 12,-67 190,-67 190,-67 196,-67 202,-73 202,-79 202,-79 202,-91 202,-91 202,-97 196,-103 190,-103"/>
+<text text-anchor="middle" x="101" y="-81.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">uvmunmap 回收此前页面</text>
+</g>
+<!-- J&#45;&gt;K -->
+<g id="edge10" class="edge">
+<title>J&#45;&gt;K</title>
+<path fill="none" stroke="#726699" d="M148.55,-485.05C119.15,-469.92 86,-445.07 86,-410 86,-410 86,-410 86,-151 86,-137.29 89.21,-122.35 92.66,-110.26"/>
+<polygon fill="#726699" stroke="#726699" points="95.14,-110.75 94.81,-103.13 90.32,-109.3 95.14,-110.75"/>
+<text text-anchor="middle" x="92.5" y="-298.6" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="13.00" fill="#534979">否</text>
+</g>
+<!-- L -->
+<g id="node12" class="node">
+<title>L</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M310.5,-427C310.5,-427 137.5,-427 137.5,-427 131.5,-427 125.5,-421 125.5,-415 125.5,-415 125.5,-403 125.5,-403 125.5,-397 131.5,-391 137.5,-391 137.5,-391 310.5,-391 310.5,-391 316.5,-391 322.5,-397 322.5,-403 322.5,-403 322.5,-415 322.5,-415 322.5,-421 316.5,-427 310.5,-427"/>
+<text text-anchor="middle" x="224" y="-405.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">memmove 复制页面内容</text>
+</g>
+<!-- J&#45;&gt;L -->
+<g id="edge11" class="edge">
+<title>J&#45;&gt;L</title>
+<path fill="none" stroke="#726699" d="M202.72,-473.83C206.96,-461.12 211.86,-446.41 215.9,-434.31"/>
+<polygon fill="#726699" stroke="#726699" points="218.4,-434.78 218.28,-427.15 213.61,-433.19 218.4,-434.78"/>
+<text text-anchor="middle" x="219.5" y="-445.6" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="13.00" fill="#534979">是</text>
+</g>
+<!-- P -->
+<g id="node16" class="node">
+<title>P</title>
+<path fill="#fee2e2" stroke="#ef4444" d="M126.5,-36C126.5,-36 75.5,-36 75.5,-36 69.5,-36 63.5,-30 63.5,-24 63.5,-24 63.5,-12 63.5,-12 63.5,-6 69.5,0 75.5,0 75.5,0 126.5,0 126.5,0 132.5,0 138.5,-6 138.5,-12 138.5,-12 138.5,-24 138.5,-24 138.5,-30 132.5,-36 126.5,-36"/>
+<text text-anchor="middle" x="101" y="-14.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#991b1b">返回 &#45;1</text>
+</g>
+<!-- K&#45;&gt;P -->
+<g id="edge16" class="edge">
+<title>K&#45;&gt;P</title>
+<path fill="none" stroke="#726699" d="M101,-66.92C101,-59.81 101,-51.42 101,-43.66"/>
+<polygon fill="#726699" stroke="#726699" points="103.52,-43.39 101,-36.19 98.48,-43.39 103.52,-43.39"/>
+</g>
+<!-- M -->
+<g id="node13" class="node">
+<title>M</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M320.5,-360C320.5,-360 135.5,-360 135.5,-360 129.5,-360 123.5,-354 123.5,-348 123.5,-348 123.5,-336 123.5,-336 123.5,-330 129.5,-324 135.5,-324 135.5,-324 320.5,-324 320.5,-324 326.5,-324 332.5,-330 332.5,-336 332.5,-336 332.5,-348 332.5,-348 332.5,-354 326.5,-360 320.5,-360"/>
+<text text-anchor="middle" x="228" y="-338.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">mappages 建立子进程映射</text>
+</g>
+<!-- L&#45;&gt;M -->
+<g id="edge12" class="edge">
+<title>L&#45;&gt;M</title>
+<path fill="none" stroke="#726699" d="M225.05,-390.92C225.49,-383.81 226,-375.42 226.48,-367.66"/>
+<polygon fill="#726699" stroke="#726699" points="229.02,-367.53 226.94,-360.19 223.98,-367.22 229.02,-367.53"/>
+</g>
+<!-- N -->
+<g id="node14" class="node">
+<title>N</title>
+<polygon fill="#fef3c7" stroke="#9484ce" points="228,-280 124,-247 228,-214 332,-247 228,-280"/>
+<text text-anchor="middle" x="228" y="-243.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">映射成功？</text>
+</g>
+<!-- M&#45;&gt;N -->
+<g id="edge13" class="edge">
+<title>M&#45;&gt;N</title>
+<path fill="none" stroke="#726699" d="M228,-323.94C228,-313.68 228,-300.18 228,-287.41"/>
+<polygon fill="#726699" stroke="#726699" points="230.52,-287.2 228,-280 225.48,-287.2 230.52,-287.2"/>
+</g>
+<!-- O -->
+<g id="node15" class="node">
+<title>O</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M272,-170C272,-170 138,-170 138,-170 132,-170 126,-164 126,-158 126,-158 126,-146 126,-146 126,-140 132,-134 138,-134 138,-134 272,-134 272,-134 278,-134 284,-140 284,-146 284,-146 284,-158 284,-158 284,-164 278,-170 272,-170"/>
+<text text-anchor="middle" x="205" y="-148.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">kfree 释放当前页面</text>
+</g>
+<!-- N&#45;&gt;O -->
+<g id="edge14" class="edge">
+<title>N&#45;&gt;O</title>
+<path fill="none" stroke="#726699" d="M220.66,-216.32C217.55,-203.73 213.96,-189.24 211.01,-177.3"/>
+<polygon fill="#726699" stroke="#726699" points="213.44,-176.62 209.26,-170.23 208.54,-177.83 213.44,-176.62"/>
+<text text-anchor="middle" x="221.5" y="-188.6" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="13.00" fill="#534979">否</text>
+</g>
+<!-- Q -->
+<g id="node17" class="node">
+<title>Q</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M408.5,-170C408.5,-170 325.5,-170 325.5,-170 319.5,-170 313.5,-164 313.5,-158 313.5,-158 313.5,-146 313.5,-146 313.5,-140 319.5,-134 325.5,-134 325.5,-134 408.5,-134 408.5,-134 414.5,-134 420.5,-140 420.5,-146 420.5,-146 420.5,-158 420.5,-158 420.5,-164 414.5,-170 408.5,-170"/>
+<text text-anchor="middle" x="367" y="-148.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">i += PGSIZE</text>
+</g>
+<!-- N&#45;&gt;Q -->
+<g id="edge17" class="edge">
+<title>N&#45;&gt;Q</title>
+<path fill="none" stroke="#726699" d="M260.59,-224.2C283.18,-209.08 313.1,-189.06 335.46,-174.1"/>
+<polygon fill="#726699" stroke="#726699" points="336.97,-176.12 341.55,-170.03 334.17,-171.93 336.97,-176.12"/>
+<text text-anchor="middle" x="324.5" y="-188.6" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="13.00" fill="#534979">是</text>
+</g>
+<!-- O&#45;&gt;K -->
+<g id="edge15" class="edge">
+<title>O&#45;&gt;K</title>
+<path fill="none" stroke="#726699" d="M177.68,-133.92C164.52,-125.7 148.63,-115.77 134.73,-107.08"/>
+<polygon fill="#726699" stroke="#726699" points="135.94,-104.87 128.5,-103.19 133.27,-109.14 135.94,-104.87"/>
+</g>
+<!-- Q&#45;&gt;C -->
+<g id="edge18" class="edge">
+<title>Q&#45;&gt;C</title>
+<path fill="none" stroke="#726699" d="M367.88,-170.14C368.77,-188.79 370,-219.51 370,-246 370,-831 370,-831 370,-831 370,-877.75 317.36,-901.62 273.63,-913.39"/>
+<polygon fill="#726699" stroke="#726699" points="272.77,-911.01 266.43,-915.24 274.03,-915.89 272.77,-911.01"/>
+</g>
+</g>
+</svg>

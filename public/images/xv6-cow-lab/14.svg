@@ -1,0 +1,74 @@
+<svg width="511pt" height="275pt"
+ viewBox="0.00 0.00 510.56 274.56" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 257.28)">
+<title>父子进程共享 COW 页</title>
+<polygon fill="#fafaff" stroke="transparent" points="-17.28,17.28 -17.28,-257.28 493.28,-257.28 493.28,17.28 -17.28,17.28"/>
+<g id="clust1" class="cluster">
+<title>cluster_PARENT</title>
+<path fill="#fafaff" stroke="#ccc5eb" d="M20,-87C20,-87 222,-87 222,-87 228,-87 234,-93 234,-99 234,-99 234,-168 234,-168 234,-174 228,-180 222,-180 222,-180 20,-180 20,-180 14,-180 8,-174 8,-168 8,-168 8,-99 8,-99 8,-93 14,-87 20,-87"/>
+<text text-anchor="middle" x="121" y="-164" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#413578">父进程用户页表</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_CHILD</title>
+<path fill="#fafaff" stroke="#ccc5eb" d="M254,-87C254,-87 456,-87 456,-87 462,-87 468,-93 468,-99 468,-99 468,-168 468,-168 468,-174 462,-180 456,-180 456,-180 254,-180 254,-180 248,-180 242,-174 242,-168 242,-168 242,-99 242,-99 242,-93 248,-87 254,-87"/>
+<text text-anchor="middle" x="355" y="-164" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#413578">子进程用户页表</text>
+</g>
+<!-- PVA -->
+<g id="node1" class="node">
+<title>PVA</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M187.5,-240C187.5,-240 54.5,-240 54.5,-240 48.5,-240 42.5,-234 42.5,-228 42.5,-228 42.5,-216 42.5,-216 42.5,-210 48.5,-204 54.5,-204 54.5,-204 187.5,-204 187.5,-204 193.5,-204 199.5,-210 199.5,-216 199.5,-216 199.5,-228 199.5,-228 199.5,-234 193.5,-240 187.5,-240"/>
+<text text-anchor="middle" x="121" y="-218.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">父进程 VA = 0x3058</text>
+</g>
+<!-- PPTE -->
+<g id="node2" class="node">
+<title>PPTE</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M206.5,-139C206.5,-139 35.5,-139 35.5,-139 29.5,-139 23.5,-133 23.5,-127 23.5,-127 23.5,-115 23.5,-115 23.5,-109 29.5,-103 35.5,-103 35.5,-103 206.5,-103 206.5,-103 212.5,-103 218.5,-109 218.5,-115 218.5,-115 218.5,-127 218.5,-127 218.5,-133 212.5,-139 206.5,-139"/>
+<text text-anchor="middle" x="121" y="-117.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">父进程 pte = 0x82000018</text>
+</g>
+<!-- PVA&#45;&gt;PPTE -->
+<g id="edge1" class="edge">
+<title>PVA&#45;&gt;PPTE</title>
+<path fill="none" stroke="#726699" d="M121,-203.76C121,-187.86 121,-164.09 121,-146.28"/>
+<polygon fill="#726699" stroke="#726699" points="123.52,-146.25 121,-139.05 118.48,-146.25 123.52,-146.25"/>
+</g>
+<!-- SHARED -->
+<g id="node5" class="node">
+<title>SHARED</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M319,-50C319,-50 155,-50 155,-50 149,-50 143,-44 143,-38 143,-38 143,-12 143,-12 143,-6 149,0 155,0 155,0 319,0 319,0 325,0 331,-6 331,-12 331,-12 331,-38 331,-38 331,-44 325,-50 319,-50"/>
+<text text-anchor="middle" x="237" y="-30" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">物理数据页 0x81000000</text>
+<text text-anchor="middle" x="237" y="-13" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">ref_count = 2</text>
+</g>
+<!-- PPTE&#45;&gt;SHARED -->
+<g id="edge3" class="edge">
+<title>PPTE&#45;&gt;SHARED</title>
+<path fill="none" stroke="#726699" d="M142.01,-102.98C158.46,-89.65 181.72,-70.8 201.1,-55.09"/>
+<polygon fill="#726699" stroke="#726699" points="202.98,-56.81 206.98,-50.32 199.8,-52.9 202.98,-56.81"/>
+<text text-anchor="middle" x="233" y="-68.6" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="13.00" fill="#534979">W = 0，COW = 1</text>
+</g>
+<!-- CVA -->
+<g id="node3" class="node">
+<title>CVA</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M421.5,-240C421.5,-240 288.5,-240 288.5,-240 282.5,-240 276.5,-234 276.5,-228 276.5,-228 276.5,-216 276.5,-216 276.5,-210 282.5,-204 288.5,-204 288.5,-204 421.5,-204 421.5,-204 427.5,-204 433.5,-210 433.5,-216 433.5,-216 433.5,-228 433.5,-228 433.5,-234 427.5,-240 421.5,-240"/>
+<text text-anchor="middle" x="355" y="-218.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">子进程 VA = 0x3058</text>
+</g>
+<!-- CPTE -->
+<g id="node4" class="node">
+<title>CPTE</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M440.5,-139C440.5,-139 269.5,-139 269.5,-139 263.5,-139 257.5,-133 257.5,-127 257.5,-127 257.5,-115 257.5,-115 257.5,-109 263.5,-103 269.5,-103 269.5,-103 440.5,-103 440.5,-103 446.5,-103 452.5,-109 452.5,-115 452.5,-115 452.5,-127 452.5,-127 452.5,-133 446.5,-139 440.5,-139"/>
+<text text-anchor="middle" x="355" y="-117.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">子进程 pte = 0x82500018</text>
+</g>
+<!-- CVA&#45;&gt;CPTE -->
+<g id="edge2" class="edge">
+<title>CVA&#45;&gt;CPTE</title>
+<path fill="none" stroke="#726699" d="M355,-203.76C355,-187.86 355,-164.09 355,-146.28"/>
+<polygon fill="#726699" stroke="#726699" points="357.52,-146.25 355,-139.05 352.48,-146.25 357.52,-146.25"/>
+</g>
+<!-- CPTE&#45;&gt;SHARED -->
+<g id="edge4" class="edge">
+<title>CPTE&#45;&gt;SHARED</title>
+<path fill="none" stroke="#726699" d="M333.94,-102.81C320.55,-91.91 302.81,-77.56 287,-65 282.79,-61.66 278.37,-58.17 273.97,-54.72"/>
+<polygon fill="#726699" stroke="#726699" points="275.23,-52.5 268.01,-50.05 272.12,-56.47 275.23,-52.5"/>
+<text text-anchor="middle" x="351" y="-68.6" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="13.00" fill="#534979">W = 0，COW = 1</text>
+</g>
+</g>
+</svg>

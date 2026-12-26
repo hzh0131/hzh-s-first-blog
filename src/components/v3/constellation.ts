@@ -66,6 +66,7 @@ const captions: Record<string, string[]> = {
   sysinfo_lab题解: ["内存"],
   trace_lab题解: ["Trace"],
   "xv6-traps-lab": ["Alarm", "Backtrace"],
+  "xv6-cow-lab": ["COW"],
   prime_lab题解: ["管道"],
   "calculator-stack": ["泛型栈"],
   "third-post": ["双指针"],

@@ -1,0 +1,68 @@
+<svg width="337pt" height="440pt"
+ viewBox="0.00 0.00 336.56 439.56" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 422.28)">
+<title>用户页表在物理内存中的位置</title>
+<polygon fill="#fafaff" stroke="transparent" points="-17.28,17.28 -17.28,-422.28 319.28,-422.28 319.28,17.28 -17.28,17.28"/>
+<g id="clust1" class="cluster">
+<title>cluster_MEM</title>
+<path fill="#fafaff" stroke="#ccc5eb" d="M20,-8C20,-8 282,-8 282,-8 288,-8 294,-14 294,-20 294,-20 294,-385 294,-385 294,-391 288,-397 282,-397 282,-397 20,-397 20,-397 14,-397 8,-391 8,-385 8,-385 8,-20 8,-20 8,-14 14,-8 20,-8"/>
+<text text-anchor="middle" x="151" y="-381" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#413578">物理内存</text>
+</g>
+<!-- K2 -->
+<g id="node1" class="node">
+<title>K2</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M265.5,-356C265.5,-356 170.5,-356 170.5,-356 164.5,-356 158.5,-350 158.5,-344 158.5,-344 158.5,-318 158.5,-318 158.5,-312 164.5,-306 170.5,-306 170.5,-306 265.5,-306 265.5,-306 271.5,-306 277.5,-312 277.5,-318 277.5,-318 277.5,-344 277.5,-344 277.5,-350 271.5,-356 265.5,-356"/>
+<text text-anchor="middle" x="218" y="-336" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">0x85000000</text>
+<text text-anchor="middle" x="218" y="-319" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">内核二级页表</text>
+</g>
+<!-- U2 -->
+<g id="node2" class="node">
+<title>U2</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M122,-356C122,-356 36,-356 36,-356 30,-356 24,-350 24,-344 24,-344 24,-318 24,-318 24,-312 30,-306 36,-306 36,-306 122,-306 122,-306 128,-306 134,-312 134,-318 134,-318 134,-344 134,-344 134,-350 128,-356 122,-356"/>
+<text text-anchor="middle" x="79" y="-336" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">0x84000000</text>
+<text text-anchor="middle" x="79" y="-319" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">用户根页表</text>
+</g>
+<!-- U1 -->
+<g id="node3" class="node">
+<title>U1</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M131.5,-262C131.5,-262 36.5,-262 36.5,-262 30.5,-262 24.5,-256 24.5,-250 24.5,-250 24.5,-224 24.5,-224 24.5,-218 30.5,-212 36.5,-212 36.5,-212 131.5,-212 131.5,-212 137.5,-212 143.5,-218 143.5,-224 143.5,-224 143.5,-250 143.5,-250 143.5,-256 137.5,-262 131.5,-262"/>
+<text text-anchor="middle" x="84" y="-242" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">0x83000000</text>
+<text text-anchor="middle" x="84" y="-225" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">用户一级页表</text>
+</g>
+<!-- U2&#45;&gt;U1 -->
+<g id="edge1" class="edge">
+<title>U2&#45;&gt;U1</title>
+<path fill="none" stroke="#726699" d="M80.31,-305.83C80.92,-294.63 81.65,-281.18 82.3,-269.23"/>
+<polygon fill="#726699" stroke="#726699" points="84.82,-269.34 82.7,-262.01 79.79,-269.06 84.82,-269.34"/>
+<text text-anchor="middle" x="140.5" y="-280.6" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="13.00" fill="#534979">记录一级页表的 PPN</text>
+</g>
+<!-- U0 -->
+<g id="node4" class="node">
+<title>U0</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M131.5,-168C131.5,-168 36.5,-168 36.5,-168 30.5,-168 24.5,-162 24.5,-156 24.5,-156 24.5,-130 24.5,-130 24.5,-124 30.5,-118 36.5,-118 36.5,-118 131.5,-118 131.5,-118 137.5,-118 143.5,-124 143.5,-130 143.5,-130 143.5,-156 143.5,-156 143.5,-162 137.5,-168 131.5,-168"/>
+<text text-anchor="middle" x="84" y="-148" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">0x82000000</text>
+<text text-anchor="middle" x="84" y="-131" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">用户零级页表</text>
+</g>
+<!-- U1&#45;&gt;U0 -->
+<g id="edge2" class="edge">
+<title>U1&#45;&gt;U0</title>
+<path fill="none" stroke="#726699" d="M84,-211.83C84,-200.63 84,-187.18 84,-175.23"/>
+<polygon fill="#726699" stroke="#726699" points="86.52,-175.21 84,-168.01 81.48,-175.21 86.52,-175.21"/>
+<text text-anchor="middle" x="143.5" y="-186.6" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="13.00" fill="#534979">记录零级页表的 PPN</text>
+</g>
+<!-- DATA -->
+<g id="node5" class="node">
+<title>DATA</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M127,-74C127,-74 41,-74 41,-74 35,-74 29,-68 29,-62 29,-62 29,-36 29,-36 29,-30 35,-24 41,-24 41,-24 127,-24 127,-24 133,-24 139,-30 139,-36 139,-36 139,-62 139,-62 139,-68 133,-74 127,-74"/>
+<text text-anchor="middle" x="84" y="-54" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">0x81000000</text>
+<text text-anchor="middle" x="84" y="-37" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">用户数据页</text>
+</g>
+<!-- U0&#45;&gt;DATA -->
+<g id="edge3" class="edge">
+<title>U0&#45;&gt;DATA</title>
+<path fill="none" stroke="#726699" d="M84,-117.83C84,-106.63 84,-93.18 84,-81.23"/>
+<polygon fill="#726699" stroke="#726699" points="86.52,-81.21 84,-74.01 81.48,-81.21 86.52,-81.21"/>
+<text text-anchor="middle" x="137" y="-92.6" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="13.00" fill="#534979">记录数据页的 PPN</text>
+</g>
+</g>
+</svg>

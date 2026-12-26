@@ -1,0 +1,89 @@
+<svg width="268pt" height="523pt"
+ viewBox="0.00 0.00 267.56 522.56" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 505.28)">
+<title>内核访问用户根页表</title>
+<polygon fill="#fafaff" stroke="transparent" points="-17.28,17.28 -17.28,-505.28 250.28,-505.28 250.28,17.28 -17.28,17.28"/>
+<!-- A -->
+<g id="node1" class="node">
+<title>A</title>
+<path fill="#dbeafe" stroke="#9484ce" d="M191,-488C191,-488 42,-488 42,-488 36,-488 30,-482 30,-476 30,-476 30,-450 30,-450 30,-444 36,-438 42,-438 42,-438 191,-438 191,-438 197,-438 203,-444 203,-450 203,-450 203,-476 203,-476 203,-482 197,-488 191,-488"/>
+<text text-anchor="middle" x="116.5" y="-468" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#1e40af">CPU 发起访存请求</text>
+<text text-anchor="middle" x="116.5" y="-451" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#1e40af">虚拟地址 0x84000000</text>
+</g>
+<!-- B -->
+<g id="node2" class="node">
+<title>B</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M169,-408C169,-408 64,-408 64,-408 58,-408 52,-402 52,-396 52,-396 52,-384 52,-384 52,-378 58,-372 64,-372 64,-372 169,-372 169,-372 175,-372 181,-378 181,-384 181,-384 181,-396 181,-396 181,-402 175,-408 169,-408"/>
+<text text-anchor="middle" x="116.5" y="-386.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">MMU 读取 satp</text>
+</g>
+<!-- A&#45;&gt;B -->
+<g id="edge1" class="edge">
+<title>A&#45;&gt;B</title>
+<path fill="none" stroke="#726699" d="M116.5,-437.96C116.5,-430.75 116.5,-422.84 116.5,-415.59"/>
+<polygon fill="#726699" stroke="#726699" points="119.02,-415.26 116.5,-408.06 113.98,-415.26 119.02,-415.26"/>
+</g>
+<!-- C -->
+<g id="node3" class="node">
+<title>C</title>
+<path fill="#dcfce7" stroke="#9484ce" d="M191,-342C191,-342 42,-342 42,-342 36,-342 30,-336 30,-330 30,-330 30,-304 30,-304 30,-298 36,-292 42,-292 42,-292 191,-292 191,-292 197,-292 203,-298 203,-304 203,-304 203,-330 203,-330 203,-336 197,-342 191,-342"/>
+<text text-anchor="middle" x="116.5" y="-322" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#166534">访问内核 L2 页表</text>
+<text text-anchor="middle" x="116.5" y="-305" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#166534">物理地址 0x87000000</text>
+</g>
+<!-- B&#45;&gt;C -->
+<g id="edge2" class="edge">
+<title>B&#45;&gt;C</title>
+<path fill="none" stroke="#726699" d="M116.5,-371.81C116.5,-365.1 116.5,-357.19 116.5,-349.53"/>
+<polygon fill="#726699" stroke="#726699" points="119.02,-349.2 116.5,-342 113.98,-349.2 119.02,-349.2"/>
+</g>
+<!-- D -->
+<g id="node4" class="node">
+<title>D</title>
+<path fill="#dcfce7" stroke="#9484ce" d="M191,-262C191,-262 42,-262 42,-262 36,-262 30,-256 30,-250 30,-250 30,-224 30,-224 30,-218 36,-212 42,-212 42,-212 191,-212 191,-212 197,-212 203,-218 203,-224 203,-224 203,-250 203,-250 203,-256 197,-262 191,-262"/>
+<text text-anchor="middle" x="116.5" y="-242" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#166534">访问内核 L1 页表</text>
+<text text-anchor="middle" x="116.5" y="-225" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#166534">物理地址 0x86000000</text>
+</g>
+<!-- C&#45;&gt;D -->
+<g id="edge3" class="edge">
+<title>C&#45;&gt;D</title>
+<path fill="none" stroke="#726699" d="M116.5,-291.75C116.5,-284.7 116.5,-276.91 116.5,-269.49"/>
+<polygon fill="#726699" stroke="#726699" points="119.02,-269.44 116.5,-262.24 113.98,-269.44 119.02,-269.44"/>
+</g>
+<!-- E -->
+<g id="node5" class="node">
+<title>E</title>
+<path fill="#dcfce7" stroke="#9484ce" d="M191,-182C191,-182 42,-182 42,-182 36,-182 30,-176 30,-170 30,-170 30,-144 30,-144 30,-138 36,-132 42,-132 42,-132 191,-132 191,-132 197,-132 203,-138 203,-144 203,-144 203,-170 203,-170 203,-176 197,-182 191,-182"/>
+<text text-anchor="middle" x="116.5" y="-162" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#166534">访问内核 L0 页表</text>
+<text text-anchor="middle" x="116.5" y="-145" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#166534">物理地址 0x85000000</text>
+</g>
+<!-- D&#45;&gt;E -->
+<g id="edge4" class="edge">
+<title>D&#45;&gt;E</title>
+<path fill="none" stroke="#726699" d="M116.5,-211.75C116.5,-204.7 116.5,-196.91 116.5,-189.49"/>
+<polygon fill="#726699" stroke="#726699" points="119.02,-189.44 116.5,-182.24 113.98,-189.44 119.02,-189.44"/>
+</g>
+<!-- F -->
+<g id="node6" class="node">
+<title>F</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M221,-102C221,-102 12,-102 12,-102 6,-102 0,-96 0,-90 0,-90 0,-78 0,-78 0,-72 6,-66 12,-66 12,-66 221,-66 221,-66 227,-66 233,-72 233,-78 233,-78 233,-90 233,-90 233,-96 227,-102 221,-102"/>
+<text text-anchor="middle" x="116.5" y="-80.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">得到目标物理地址 0x84000000</text>
+</g>
+<!-- E&#45;&gt;F -->
+<g id="edge5" class="edge">
+<title>E&#45;&gt;F</title>
+<path fill="none" stroke="#726699" d="M116.5,-131.96C116.5,-124.75 116.5,-116.84 116.5,-109.59"/>
+<polygon fill="#726699" stroke="#726699" points="119.02,-109.26 116.5,-102.06 113.98,-109.26 119.02,-109.26"/>
+</g>
+<!-- G -->
+<g id="node7" class="node">
+<title>G</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M179,-36C179,-36 54,-36 54,-36 48,-36 42,-30 42,-24 42,-24 42,-12 42,-12 42,-6 48,0 54,0 54,0 179,0 179,0 185,0 191,-6 191,-12 191,-12 191,-24 191,-24 191,-30 185,-36 179,-36"/>
+<text text-anchor="middle" x="116.5" y="-14.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">读取用户根页表项</text>
+</g>
+<!-- F&#45;&gt;G -->
+<g id="edge6" class="edge">
+<title>F&#45;&gt;G</title>
+<path fill="none" stroke="#726699" d="M116.5,-65.85C116.5,-58.96 116.5,-50.9 116.5,-43.42"/>
+<polygon fill="#726699" stroke="#726699" points="119.02,-43.4 116.5,-36.2 113.98,-43.4 119.02,-43.4"/>
+</g>
+</g>
+</svg>

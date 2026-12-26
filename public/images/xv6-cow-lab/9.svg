@@ -1,0 +1,106 @@
+<svg width="415pt" height="588pt"
+ viewBox="0.00 0.00 414.56 587.56" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 570.28)">
+<title>Trampoline 双重映射</title>
+<polygon fill="#fafaff" stroke="transparent" points="-17.28,17.28 -17.28,-570.28 397.28,-570.28 397.28,17.28 -17.28,17.28"/>
+<g id="clust1" class="cluster">
+<title>cluster_USER</title>
+<path fill="#fafaff" stroke="#ccc5eb" d="M39,-438C39,-438 189,-438 189,-438 195,-438 201,-444 201,-450 201,-450 201,-533 201,-533 201,-539 195,-545 189,-545 189,-545 39,-545 39,-545 33,-545 27,-539 27,-533 27,-533 27,-450 27,-450 27,-444 33,-438 39,-438"/>
+<text text-anchor="middle" x="114" y="-529" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#413578">用户虚拟地址空间</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_PT</title>
+<path fill="#fafaff" stroke="#ccc5eb" d="M20,-71C20,-71 178,-71 178,-71 184,-71 190,-77 190,-83 190,-83 190,-418 190,-418 190,-424 184,-430 178,-430 178,-430 20,-430 20,-430 14,-430 8,-424 8,-418 8,-418 8,-83 8,-83 8,-77 14,-71 20,-71"/>
+<text text-anchor="middle" x="99" y="-414" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#413578">用户页表（物理内存中）</text>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_KVA</title>
+<path fill="#fafaff" stroke="#ccc5eb" d="M210,-64C210,-64 360,-64 360,-64 366,-64 372,-70 372,-76 372,-76 372,-159 372,-159 372,-165 366,-171 360,-171 360,-171 210,-171 210,-171 204,-171 198,-165 198,-159 198,-159 198,-76 198,-76 198,-70 204,-64 210,-64"/>
+<text text-anchor="middle" x="285" y="-155" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#413578">内核虚拟地址空间</text>
+</g>
+<!-- UVA -->
+<g id="node1" class="node">
+<title>UVA</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M173,-504C173,-504 55,-504 55,-504 49,-504 43,-498 43,-492 43,-492 43,-466 43,-466 43,-460 49,-454 55,-454 55,-454 173,-454 173,-454 179,-454 185,-460 185,-466 185,-466 185,-492 185,-492 185,-498 179,-504 173,-504"/>
+<text text-anchor="middle" x="114" y="-484" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">Trampoline 映射</text>
+<text text-anchor="middle" x="114" y="-467" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">TRAMPOLINE</text>
+</g>
+<!-- ROOT -->
+<g id="node2" class="node">
+<title>ROOT</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M157,-389C157,-389 71,-389 71,-389 65,-389 59,-383 59,-377 59,-377 59,-351 59,-351 59,-345 65,-339 71,-339 71,-339 157,-339 157,-339 163,-339 169,-345 169,-351 169,-351 169,-377 169,-377 169,-383 163,-389 157,-389"/>
+<text text-anchor="middle" x="114" y="-369" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">用户根页表</text>
+<text text-anchor="middle" x="114" y="-352" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">0x84000000</text>
+</g>
+<!-- UVA&#45;&gt;ROOT -->
+<g id="edge4" class="edge">
+<title>UVA&#45;&gt;ROOT</title>
+<path fill="none" stroke="#726699" d="M114,-453.76C114,-437.08 114,-414.75 114,-396.66"/>
+<polygon fill="#726699" stroke="#726699" points="116.52,-396.4 114,-389.2 111.48,-396.4 116.52,-396.4"/>
+</g>
+<!-- L1 -->
+<g id="node3" class="node">
+<title>L1</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M161.5,-309C161.5,-309 66.5,-309 66.5,-309 60.5,-309 54.5,-303 54.5,-297 54.5,-297 54.5,-271 54.5,-271 54.5,-265 60.5,-259 66.5,-259 66.5,-259 161.5,-259 161.5,-259 167.5,-259 173.5,-265 173.5,-271 173.5,-271 173.5,-297 173.5,-297 173.5,-303 167.5,-309 161.5,-309"/>
+<text text-anchor="middle" x="114" y="-289" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">用户一级页表</text>
+<text text-anchor="middle" x="114" y="-272" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">0x83000000</text>
+</g>
+<!-- ROOT&#45;&gt;L1 -->
+<g id="edge1" class="edge">
+<title>ROOT&#45;&gt;L1</title>
+<path fill="none" stroke="#726699" d="M114,-338.75C114,-331.7 114,-323.91 114,-316.49"/>
+<polygon fill="#726699" stroke="#726699" points="116.52,-316.44 114,-309.24 111.48,-316.44 116.52,-316.44"/>
+</g>
+<!-- L0 -->
+<g id="node4" class="node">
+<title>L0</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M161.5,-229C161.5,-229 66.5,-229 66.5,-229 60.5,-229 54.5,-223 54.5,-217 54.5,-217 54.5,-191 54.5,-191 54.5,-185 60.5,-179 66.5,-179 66.5,-179 161.5,-179 161.5,-179 167.5,-179 173.5,-185 173.5,-191 173.5,-191 173.5,-217 173.5,-217 173.5,-223 167.5,-229 161.5,-229"/>
+<text text-anchor="middle" x="114" y="-209" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">用户零级页表</text>
+<text text-anchor="middle" x="114" y="-192" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">0x82000000</text>
+</g>
+<!-- L1&#45;&gt;L0 -->
+<g id="edge2" class="edge">
+<title>L1&#45;&gt;L0</title>
+<path fill="none" stroke="#726699" d="M114,-258.75C114,-251.7 114,-243.91 114,-236.49"/>
+<polygon fill="#726699" stroke="#726699" points="116.52,-236.44 114,-229.24 111.48,-236.44 116.52,-236.44"/>
+</g>
+<!-- PTE -->
+<g id="node5" class="node">
+<title>PTE</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M154.5,-123C154.5,-123 89.5,-123 89.5,-123 83.5,-123 77.5,-117 77.5,-111 77.5,-111 77.5,-99 77.5,-99 77.5,-93 83.5,-87 89.5,-87 89.5,-87 154.5,-87 154.5,-87 160.5,-87 166.5,-93 166.5,-99 166.5,-99 166.5,-111 166.5,-111 166.5,-117 160.5,-123 154.5,-123"/>
+<text text-anchor="middle" x="122" y="-101.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">末级 PTE</text>
+</g>
+<!-- L0&#45;&gt;PTE -->
+<g id="edge3" class="edge">
+<title>L0&#45;&gt;PTE</title>
+<path fill="none" stroke="#726699" d="M116.02,-178.52C117.23,-163.8 118.77,-145.13 119.99,-130.42"/>
+<polygon fill="#726699" stroke="#726699" points="122.51,-130.52 120.59,-123.13 117.48,-130.1 122.51,-130.52"/>
+</g>
+<!-- PHYS -->
+<g id="node7" class="node">
+<title>PHYS</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M281,-50C281,-50 133,-50 133,-50 127,-50 121,-44 121,-38 121,-38 121,-12 121,-12 121,-6 127,0 133,0 133,0 281,0 281,0 287,0 293,-6 293,-12 293,-12 293,-38 293,-38 293,-44 287,-50 281,-50"/>
+<text text-anchor="middle" x="207" y="-30" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">Trampoline 物理页面</text>
+<text text-anchor="middle" x="207" y="-13" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">0x80007000</text>
+</g>
+<!-- PTE&#45;&gt;PHYS -->
+<g id="edge5" class="edge">
+<title>PTE&#45;&gt;PHYS</title>
+<path fill="none" stroke="#726699" d="M140.86,-86.69C150.95,-77.43 163.64,-65.79 175.21,-55.18"/>
+<polygon fill="#726699" stroke="#726699" points="177.17,-56.79 180.77,-50.07 173.77,-53.08 177.17,-56.79"/>
+</g>
+<!-- TRAMP -->
+<g id="node6" class="node">
+<title>TRAMP</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M344,-130C344,-130 226,-130 226,-130 220,-130 214,-124 214,-118 214,-118 214,-92 214,-92 214,-86 220,-80 226,-80 226,-80 344,-80 344,-80 350,-80 356,-86 356,-92 356,-92 356,-118 356,-118 356,-124 350,-130 344,-130"/>
+<text text-anchor="middle" x="285" y="-110" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">Trampoline 映射</text>
+<text text-anchor="middle" x="285" y="-93" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">TRAMPOLINE</text>
+</g>
+<!-- TRAMP&#45;&gt;PHYS -->
+<g id="edge6" class="edge">
+<title>TRAMP&#45;&gt;PHYS</title>
+<path fill="none" stroke="#726699" d="M260.75,-79.75C253.12,-72.12 244.6,-63.6 236.64,-55.64"/>
+<polygon fill="#726699" stroke="#726699" points="238.11,-53.55 231.24,-50.24 234.55,-57.11 238.11,-53.55"/>
+</g>
+</g>
+</svg>

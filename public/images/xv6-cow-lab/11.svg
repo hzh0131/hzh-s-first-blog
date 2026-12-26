@@ -1,0 +1,85 @@
+<svg width="508pt" height="259pt"
+ viewBox="0.00 0.00 507.56 258.56" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 241.28)">
+<title>修改页表项与写入数据</title>
+<polygon fill="#fafaff" stroke="transparent" points="-17.28,17.28 -17.28,-241.28 490.28,-241.28 490.28,17.28 -17.28,17.28"/>
+<!-- PTE -->
+<g id="node1" class="node">
+<title>PTE</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M148,-224C148,-224 25,-224 25,-224 19,-224 13,-218 13,-212 13,-212 13,-200 13,-200 13,-194 19,-188 25,-188 25,-188 148,-188 148,-188 154,-188 160,-194 160,-200 160,-200 160,-212 160,-212 160,-218 154,-224 148,-224"/>
+<text text-anchor="middle" x="86.5" y="-202.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">pte = 0x82000018</text>
+</g>
+<!-- ENTRY -->
+<g id="node2" class="node">
+<title>ENTRY</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M161,-144C161,-144 12,-144 12,-144 6,-144 0,-138 0,-132 0,-132 0,-106 0,-106 0,-100 6,-94 12,-94 12,-94 161,-94 161,-94 167,-94 173,-100 173,-106 173,-106 173,-132 173,-132 173,-138 167,-144 161,-144"/>
+<text text-anchor="middle" x="86.5" y="-124" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">修改用户页表项</text>
+<text text-anchor="middle" x="86.5" y="-107" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">物理地址 0x82000018</text>
+</g>
+<!-- PTE&#45;&gt;ENTRY -->
+<g id="edge1" class="edge">
+<title>PTE&#45;&gt;ENTRY</title>
+<path fill="none" stroke="#726699" d="M86.5,-187.8C86.5,-177.43 86.5,-163.91 86.5,-151.68"/>
+<polygon fill="#726699" stroke="#726699" points="89.02,-151.46 86.5,-144.26 83.98,-151.46 89.02,-151.46"/>
+<text text-anchor="middle" x="125" y="-162.6" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="13.00" fill="#534979">解引用并修改</text>
+</g>
+<!-- MAP -->
+<g id="node3" class="node">
+<title>MAP</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M134,-43C134,-43 39,-43 39,-43 33,-43 27,-37 27,-31 27,-31 27,-19 27,-19 27,-13 33,-7 39,-7 39,-7 134,-7 134,-7 140,-7 146,-13 146,-19 146,-19 146,-31 146,-31 146,-37 140,-43 134,-43"/>
+<text text-anchor="middle" x="86.5" y="-21.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">更新页表映射</text>
+</g>
+<!-- ENTRY&#45;&gt;MAP -->
+<g id="edge2" class="edge">
+<title>ENTRY&#45;&gt;MAP</title>
+<path fill="none" stroke="#726699" d="M86.5,-93.83C86.5,-80.48 86.5,-63.93 86.5,-50.53"/>
+<polygon fill="#726699" stroke="#726699" points="89.02,-50.24 86.5,-43.04 83.98,-50.24 89.02,-50.24"/>
+<text text-anchor="middle" x="144" y="-68.6" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="13.00" fill="#534979">改变映射关系或权限</text>
+</g>
+<!-- PA -->
+<g id="node4" class="node">
+<title>PA</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M319.5,-224C319.5,-224 201.5,-224 201.5,-224 195.5,-224 189.5,-218 189.5,-212 189.5,-212 189.5,-200 189.5,-200 189.5,-194 195.5,-188 201.5,-188 201.5,-188 319.5,-188 319.5,-188 325.5,-188 331.5,-194 331.5,-200 331.5,-200 331.5,-212 331.5,-212 331.5,-218 325.5,-224 319.5,-224"/>
+<text text-anchor="middle" x="260.5" y="-202.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">pa = 0x81000000</text>
+</g>
+<!-- PTR -->
+<g id="node6" class="node">
+<title>PTR</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M396,-144C396,-144 283,-144 283,-144 277,-144 271,-138 271,-132 271,-132 271,-106 271,-106 271,-100 277,-94 283,-94 283,-94 396,-94 396,-94 402,-94 408,-100 408,-106 408,-106 408,-132 408,-132 408,-138 402,-144 396,-144"/>
+<text text-anchor="middle" x="339.5" y="-124" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">ptr = pa + Offset</text>
+<text text-anchor="middle" x="339.5" y="-107" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">0x81000058</text>
+</g>
+<!-- PA&#45;&gt;PTR -->
+<g id="edge3" class="edge">
+<title>PA&#45;&gt;PTR</title>
+<path fill="none" stroke="#726699" d="M276.49,-187.8C286.66,-176.85 300.12,-162.37 311.98,-149.61"/>
+<polygon fill="#726699" stroke="#726699" points="313.9,-151.25 316.95,-144.26 310.2,-147.82 313.9,-151.25"/>
+</g>
+<!-- OFFSET -->
+<g id="node5" class="node">
+<title>OFFSET</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M461,-224C461,-224 368,-224 368,-224 362,-224 356,-218 356,-212 356,-212 356,-200 356,-200 356,-194 362,-188 368,-188 368,-188 461,-188 461,-188 467,-188 473,-194 473,-200 473,-200 473,-212 473,-212 473,-218 467,-224 461,-224"/>
+<text text-anchor="middle" x="414.5" y="-202.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">Offset = 0x58</text>
+</g>
+<!-- OFFSET&#45;&gt;PTR -->
+<g id="edge4" class="edge">
+<title>OFFSET&#45;&gt;PTR</title>
+<path fill="none" stroke="#726699" d="M399.32,-187.8C389.75,-176.95 377.12,-162.63 365.93,-149.95"/>
+<polygon fill="#726699" stroke="#726699" points="367.56,-147.99 360.91,-144.26 363.78,-151.33 367.56,-147.99"/>
+</g>
+<!-- DATA -->
+<g id="node7" class="node">
+<title>DATA</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M414,-50C414,-50 265,-50 265,-50 259,-50 253,-44 253,-38 253,-38 253,-12 253,-12 253,-6 259,0 265,0 265,0 414,0 414,0 420,0 426,-6 426,-12 426,-12 426,-38 426,-38 426,-44 420,-50 414,-50"/>
+<text text-anchor="middle" x="339.5" y="-30" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">修改实际用户数据</text>
+<text text-anchor="middle" x="339.5" y="-13" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">物理地址 0x81000058</text>
+</g>
+<!-- PTR&#45;&gt;DATA -->
+<g id="edge5" class="edge">
+<title>PTR&#45;&gt;DATA</title>
+<path fill="none" stroke="#726699" d="M339.5,-93.83C339.5,-82.63 339.5,-69.18 339.5,-57.23"/>
+<polygon fill="#726699" stroke="#726699" points="342.02,-57.21 339.5,-50.01 336.98,-57.21 342.02,-57.21"/>
+<text text-anchor="middle" x="378" y="-68.6" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="13.00" fill="#534979">解引用并写入</text>
+</g>
+</g>
+</svg>

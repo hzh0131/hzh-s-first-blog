@@ -1,0 +1,123 @@
+<svg width="415pt" height="634pt"
+ viewBox="0.00 0.00 414.56 633.56" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 616.28)">
+<title>walk 查找并修改映射</title>
+<polygon fill="#fafaff" stroke="transparent" points="-17.28,17.28 -17.28,-616.28 397.28,-616.28 397.28,17.28 -17.28,17.28"/>
+<!-- START -->
+<g id="node1" class="node">
+<title>START</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M303.5,-599C303.5,-599 190.5,-599 190.5,-599 184.5,-599 178.5,-593 178.5,-587 178.5,-587 178.5,-575 178.5,-575 178.5,-569 184.5,-563 190.5,-563 190.5,-563 303.5,-563 303.5,-563 309.5,-563 315.5,-569 315.5,-575 315.5,-575 315.5,-587 315.5,-587 315.5,-593 309.5,-599 303.5,-599"/>
+<text text-anchor="middle" x="247" y="-577.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">用户虚拟地址 va</text>
+</g>
+<!-- VPN -->
+<g id="node2" class="node">
+<title>VPN</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M309.5,-532C309.5,-532 184.5,-532 184.5,-532 178.5,-532 172.5,-526 172.5,-520 172.5,-520 172.5,-508 172.5,-508 172.5,-502 178.5,-496 184.5,-496 184.5,-496 309.5,-496 309.5,-496 315.5,-496 321.5,-502 321.5,-508 321.5,-508 321.5,-520 321.5,-520 321.5,-526 315.5,-532 309.5,-532"/>
+<text text-anchor="middle" x="247" y="-510.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">提取三级页表索引</text>
+</g>
+<!-- START&#45;&gt;VPN -->
+<g id="edge1" class="edge">
+<title>START&#45;&gt;VPN</title>
+<path fill="none" stroke="#726699" d="M247,-562.92C247,-555.81 247,-547.42 247,-539.66"/>
+<polygon fill="#726699" stroke="#726699" points="249.52,-539.39 247,-532.19 244.48,-539.39 249.52,-539.39"/>
+</g>
+<!-- ROOT -->
+<g id="node3" class="node">
+<title>ROOT</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M294.5,-465C294.5,-465 199.5,-465 199.5,-465 193.5,-465 187.5,-459 187.5,-453 187.5,-453 187.5,-427 187.5,-427 187.5,-421 193.5,-415 199.5,-415 199.5,-415 294.5,-415 294.5,-415 300.5,-415 306.5,-421 306.5,-427 306.5,-427 306.5,-453 306.5,-453 306.5,-459 300.5,-465 294.5,-465"/>
+<text text-anchor="middle" x="247" y="-445" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">用户根页表</text>
+<text text-anchor="middle" x="247" y="-428" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">内核虚拟基址</text>
+</g>
+<!-- VPN&#45;&gt;ROOT -->
+<g id="edge2" class="edge">
+<title>VPN&#45;&gt;ROOT</title>
+<path fill="none" stroke="#726699" d="M247,-495.94C247,-488.87 247,-480.44 247,-472.33"/>
+<polygon fill="#726699" stroke="#726699" points="249.52,-472.22 247,-465.02 244.48,-472.22 249.52,-472.22"/>
+</g>
+<!-- WALK -->
+<g id="node4" class="node">
+<title>WALK</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M332.5,-384C332.5,-384 161.5,-384 161.5,-384 155.5,-384 149.5,-378 149.5,-372 149.5,-372 149.5,-360 149.5,-360 149.5,-354 155.5,-348 161.5,-348 161.5,-348 332.5,-348 332.5,-348 338.5,-348 344.5,-354 344.5,-360 344.5,-360 344.5,-372 344.5,-372 344.5,-378 338.5,-384 332.5,-384"/>
+<text text-anchor="middle" x="247" y="-362.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">walk() 逐级访问用户页表</text>
+</g>
+<!-- ROOT&#45;&gt;WALK -->
+<g id="edge3" class="edge">
+<title>ROOT&#45;&gt;WALK</title>
+<path fill="none" stroke="#726699" d="M247,-414.62C247,-407.31 247,-399.29 247,-391.94"/>
+<polygon fill="#726699" stroke="#726699" points="249.52,-391.5 247,-384.3 244.48,-391.5 249.52,-391.5"/>
+</g>
+<!-- PTE -->
+<g id="node5" class="node">
+<title>PTE</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M358,-317C358,-317 136,-317 136,-317 130,-317 124,-311 124,-305 124,-305 124,-293 124,-293 124,-287 130,-281 136,-281 136,-281 358,-281 358,-281 364,-281 370,-287 370,-293 370,-293 370,-305 370,-305 370,-311 364,-317 358,-317"/>
+<text text-anchor="middle" x="247" y="-295.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">pte：用户页表项的内核虚拟地址</text>
+</g>
+<!-- WALK&#45;&gt;PTE -->
+<g id="edge4" class="edge">
+<title>WALK&#45;&gt;PTE</title>
+<path fill="none" stroke="#726699" d="M247,-347.92C247,-340.81 247,-332.42 247,-324.66"/>
+<polygon fill="#726699" stroke="#726699" points="249.52,-324.39 247,-317.19 244.48,-324.39 249.52,-324.39"/>
+</g>
+<!-- DEREF -->
+<g id="node6" class="node">
+<title>DEREF</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M355.5,-250C355.5,-250 138.5,-250 138.5,-250 132.5,-250 126.5,-244 126.5,-238 126.5,-238 126.5,-226 126.5,-226 126.5,-220 132.5,-214 138.5,-214 138.5,-214 355.5,-214 355.5,-214 361.5,-214 367.5,-220 367.5,-226 367.5,-226 367.5,-238 367.5,-238 367.5,-244 361.5,-250 355.5,-250"/>
+<text text-anchor="middle" x="247" y="-228.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">解引用 *pte：物理页号与标志位</text>
+</g>
+<!-- PTE&#45;&gt;DEREF -->
+<g id="edge5" class="edge">
+<title>PTE&#45;&gt;DEREF</title>
+<path fill="none" stroke="#726699" d="M247,-280.92C247,-273.81 247,-265.42 247,-257.66"/>
+<polygon fill="#726699" stroke="#726699" points="249.52,-257.39 247,-250.19 244.48,-257.39 249.52,-257.39"/>
+</g>
+<!-- PPA -->
+<g id="node7" class="node">
+<title>PPA</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M180,-170C180,-170 14,-170 14,-170 8,-170 2,-164 2,-158 2,-158 2,-146 2,-146 2,-140 8,-134 14,-134 14,-134 180,-134 180,-134 186,-134 192,-140 192,-146 192,-146 192,-158 192,-158 192,-164 186,-170 180,-170"/>
+<text text-anchor="middle" x="97" y="-148.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">PTE2PA 提取物理页基址</text>
+</g>
+<!-- DEREF&#45;&gt;PPA -->
+<g id="edge6" class="edge">
+<title>DEREF&#45;&gt;PPA</title>
+<path fill="none" stroke="#726699" d="M214.08,-213.88C191.22,-202 160.65,-186.1 136.48,-173.53"/>
+<polygon fill="#726699" stroke="#726699" points="137.39,-171.16 129.84,-170.08 135.07,-175.64 137.39,-171.16"/>
+</g>
+<!-- UPDATE -->
+<g id="node10" class="node">
+<title>UPDATE</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M368,-170C368,-170 228,-170 228,-170 222,-170 216,-164 216,-158 216,-158 216,-146 216,-146 216,-140 222,-134 228,-134 228,-134 368,-134 368,-134 374,-134 380,-140 380,-146 380,-146 380,-158 380,-158 380,-164 374,-170 368,-170"/>
+<text text-anchor="middle" x="298" y="-148.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">修改映射关系或权限</text>
+</g>
+<!-- DEREF&#45;&gt;UPDATE -->
+<g id="edge9" class="edge">
+<title>DEREF&#45;&gt;UPDATE</title>
+<path fill="none" stroke="#726699" d="M258.32,-213.69C265.52,-202.68 274.92,-188.29 282.77,-176.29"/>
+<polygon fill="#726699" stroke="#726699" points="284.88,-177.67 286.71,-170.26 280.66,-174.91 284.88,-177.67"/>
+<text text-anchor="middle" x="309" y="-188.6" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="13.00" fill="#534979">修改后写回</text>
+</g>
+<!-- OFFSET -->
+<g id="node8" class="node">
+<title>OFFSET</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M182,-103C182,-103 12,-103 12,-103 6,-103 0,-97 0,-91 0,-91 0,-79 0,-79 0,-73 6,-67 12,-67 12,-67 182,-67 182,-67 188,-67 194,-73 194,-79 194,-79 194,-91 194,-91 194,-97 188,-103 182,-103"/>
+<text text-anchor="middle" x="97" y="-81.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">加上原页内偏移量 Offset</text>
+</g>
+<!-- PPA&#45;&gt;OFFSET -->
+<g id="edge7" class="edge">
+<title>PPA&#45;&gt;OFFSET</title>
+<path fill="none" stroke="#726699" d="M97,-133.92C97,-126.81 97,-118.42 97,-110.66"/>
+<polygon fill="#726699" stroke="#726699" points="99.52,-110.39 97,-103.19 94.48,-110.39 99.52,-110.39"/>
+</g>
+<!-- RESULT -->
+<g id="node9" class="node">
+<title>RESULT</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M144.5,-36C144.5,-36 49.5,-36 49.5,-36 43.5,-36 37.5,-30 37.5,-24 37.5,-24 37.5,-12 37.5,-12 37.5,-6 43.5,0 49.5,0 49.5,0 144.5,0 144.5,0 150.5,0 156.5,-6 156.5,-12 156.5,-12 156.5,-24 156.5,-24 156.5,-30 150.5,-36 144.5,-36"/>
+<text text-anchor="middle" x="97" y="-14.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">最终物理地址</text>
+</g>
+<!-- OFFSET&#45;&gt;RESULT -->
+<g id="edge8" class="edge">
+<title>OFFSET&#45;&gt;RESULT</title>
+<path fill="none" stroke="#726699" d="M97,-66.92C97,-59.81 97,-51.42 97,-43.66"/>
+<polygon fill="#726699" stroke="#726699" points="99.52,-43.39 97,-36.19 94.48,-43.39 99.52,-43.39"/>
+</g>
+</g>
+</svg>

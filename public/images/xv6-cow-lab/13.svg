@@ -1,0 +1,51 @@
+<svg width="437pt" height="218pt"
+ viewBox="0.00 0.00 436.56 217.56" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 200.28)">
+<title>内核与 MMU 访问页表项</title>
+<polygon fill="#fafaff" stroke="transparent" points="-17.28,17.28 -17.28,-200.28 419.28,-200.28 419.28,17.28 -17.28,17.28"/>
+<!-- KERNEL -->
+<g id="node1" class="node">
+<title>KERNEL</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M180,-116C180,-116 12,-116 12,-116 6,-116 0,-110 0,-104 0,-104 0,-92 0,-92 0,-86 6,-80 12,-80 12,-80 180,-80 180,-80 186,-80 192,-86 192,-92 192,-92 192,-104 192,-104 192,-110 186,-116 180,-116"/>
+<text text-anchor="middle" x="96" y="-94.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">内核通过 pte 修改页表项</text>
+</g>
+<!-- PTE -->
+<g id="node2" class="node">
+<title>PTE</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M282.5,-36C282.5,-36 67.5,-36 67.5,-36 61.5,-36 55.5,-30 55.5,-24 55.5,-24 55.5,-12 55.5,-12 55.5,-6 61.5,0 67.5,0 67.5,0 282.5,0 282.5,0 288.5,0 294.5,-6 294.5,-12 294.5,-12 294.5,-24 294.5,-24 294.5,-30 288.5,-36 282.5,-36"/>
+<text text-anchor="middle" x="175" y="-14.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">物理内存中的同一个用户页表项</text>
+</g>
+<!-- KERNEL&#45;&gt;PTE -->
+<g id="edge1" class="edge">
+<title>KERNEL&#45;&gt;PTE</title>
+<path fill="none" stroke="#726699" d="M113.53,-79.69C124.89,-68.48 139.79,-53.77 152.08,-41.63"/>
+<polygon fill="#726699" stroke="#726699" points="154.16,-43.11 157.52,-36.26 150.62,-39.53 154.16,-43.11"/>
+<text text-anchor="middle" x="180.5" y="-54.6" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="13.00" fill="#534979">直接映射写入</text>
+</g>
+<!-- MMU -->
+<g id="node3" class="node">
+<title>MMU</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M390,-116C390,-116 228,-116 228,-116 222,-116 216,-110 216,-104 216,-104 216,-92 216,-92 216,-86 222,-80 228,-80 228,-80 390,-80 390,-80 396,-80 402,-86 402,-92 402,-92 402,-104 402,-104 402,-110 396,-116 390,-116"/>
+<text text-anchor="middle" x="309" y="-94.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">MMU 硬件遍历用户页表</text>
+</g>
+<!-- MMU&#45;&gt;PTE -->
+<g id="edge2" class="edge">
+<title>MMU&#45;&gt;PTE</title>
+<path fill="none" stroke="#726699" d="M279.59,-79.88C259.35,-68.1 232.33,-52.37 210.82,-39.85"/>
+<polygon fill="#726699" stroke="#726699" points="211.83,-37.52 204.34,-36.08 209.29,-41.88 211.83,-37.52"/>
+<text text-anchor="middle" x="267" y="-54.6" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="13.00" fill="#534979">读取</text>
+</g>
+<!-- VA -->
+<g id="node4" class="node">
+<title>VA</title>
+<path fill="#ede9fe" stroke="#9484ce" d="M365.5,-183C365.5,-183 252.5,-183 252.5,-183 246.5,-183 240.5,-177 240.5,-171 240.5,-171 240.5,-159 240.5,-159 240.5,-153 246.5,-147 252.5,-147 252.5,-147 365.5,-147 365.5,-147 371.5,-147 377.5,-153 377.5,-159 377.5,-159 377.5,-171 377.5,-171 377.5,-177 371.5,-183 365.5,-183"/>
+<text text-anchor="middle" x="309" y="-161.5" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="15.00" fill="#241955">用户虚拟地址 va</text>
+</g>
+<!-- VA&#45;&gt;MMU -->
+<g id="edge3" class="edge">
+<title>VA&#45;&gt;MMU</title>
+<path fill="none" stroke="#726699" d="M309,-146.92C309,-139.81 309,-131.42 309,-123.66"/>
+<polygon fill="#726699" stroke="#726699" points="311.52,-123.39 309,-116.19 306.48,-123.39 311.52,-123.39"/>
+</g>
+</g>
+</svg>
